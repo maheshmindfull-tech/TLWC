@@ -36,7 +36,7 @@ npm run preview:cf
 | Laser offer packages / LP copy | `src/data/laser-landing.ts` |
 | Images | `public/images/…` (match existing folder names) |
 | Main-site page layout | `src/pages/*.astro` + `src/layouts/BaseLayout.astro` |
-| Laser landing page | `src/pages/offers.astro` + `src/layouts/OffersLayout.astro` |
+| Laser landing page | `src/pages/offers.astro` (same Header/Footer as the rest of the site) |
 | Shared header / footer | `src/components/` |
 | Form email sending | `src/lib/mail.ts` + `src/pages/api/*.ts` |
 | Global CSS | `src/styles/global.css` |
@@ -55,10 +55,9 @@ npm run preview:cf
 | `/membership` | Loyalty cards + form | `POST /api/membership` |
 | `/contact` | Contact form + hours + map | `POST /api/contact` |
 | `/book` | Appointment request form | `POST /api/book` |
-| `/offers` | Meta ads laser landing page | Own layout; `POST /api/offers`; GTM / GA4 / Meta Pixel |
-| `/404` | Not found | |
+| `/offers` | Laser hair-removal offer | Same chrome as the rest of the site; `POST /api/offers`; GTM / GA4 / Meta Pixel |
 
-`/offers` is not the main-site chrome. Tracking lives only on that layout (`src/layouts/OffersLayout.astro`):
+`/offers` tracking is loaded only on that route (`src/layouts/BaseLayout.astro`):
 
 | Tool | ID |
 | --- | --- |

@@ -4,26 +4,103 @@ import { site } from "../data/site";
 ---
 
 <BaseLayout title={`Page not found | ${site.shortName}`}>
-  <section class="not-found section">
-    <h1>Page not found</h1>
-    <p>The page you are looking for is not available.</p>
-    <a class="btn" href="/">Back to home</a>
+  <section class="nf-hero">
+    <img
+      src="/images/services/hub-hero.png"
+      alt=""
+      width="1672"
+      height="941"
+    />
+    <div class="nf-hero__content">
+      <p class="nf-hero__kicker">TLWC</p>
+      <h1>Page not found</h1>
+      <p>
+        This page is not available. Return home or book a visit with our team
+        in Winston Churchill.
+      </p>
+      <div class="nf-hero__actions">
+        <a class="btn btn--gold nf-hero__cta" href="/">Return home</a>
+        <a class="btn btn--light" href="/book">Book now</a>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .not-found {
-    min-height: 50vh;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 1rem;
-    padding-top: calc(var(--nav-overlay-pad) + clamp(3rem, 8vw, 6rem));
+  .nf-hero {
+    position: relative;
+    min-height: 36rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1c1b19;
   }
 
-  .not-found h1 {
-    color: var(--color-gold);
-    font-size: clamp(2.5rem, 5vw, 4rem);
+  .nf-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nf-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+  }
+
+  .nf-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 42rem;
+    padding: clamp(7rem, 14vw, 12rem) var(--gutter) 5rem;
+  }
+
+  .nf-hero__kicker {
+    margin: 0 0 0.85rem;
+    color: #a89a8a;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .nf-hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    color: var(--color-white);
+    margin: 0 0 1.15rem;
+  }
+
+  .nf-hero p:not(.nf-hero__kicker) {
+    max-width: 34rem;
+    margin: 0 0 2rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.7;
+  }
+
+  .nf-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .nf-hero__cta {
+    min-width: 14rem;
+    border-radius: 50px;
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-soft);
+    color: var(--color-white);
+  }
+
+  .nf-hero__cta:hover {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 640px) {
+    .nf-hero {
+      min-height: 28rem;
+    }
   }
 </style>

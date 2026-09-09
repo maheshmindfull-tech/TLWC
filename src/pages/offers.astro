@@ -1,5 +1,5 @@
 ---
-import OffersLayout from "../layouts/OffersLayout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 import {
   laserPackages,
@@ -35,7 +35,11 @@ const proofImages = [
 
 ---
 
-<OffersLayout>
+<BaseLayout
+  title={`Laser Offer | ${site.shortName}`}
+  description="Full-body laser hair removal in Mississauga — $150/session or 8 sessions for $999. Free consultation at TLWC Winston Churchill."
+>
+  <div class="offers-page">
   <section class="lp-hero">
     <img
       class="lp-hero__bg"
@@ -48,21 +52,6 @@ const proofImages = [
       aria-hidden="true"
     />
     <div class="lp-hero__inner">
-      <header class="lp-header">
-        <a href="/" class="lp-header__logo" aria-label={`${site.shortName} home`}>
-          <img src="/images/logo.png" alt={site.name} width="1024" height="571" />
-        </a>
-        <button
-          type="button"
-          class="lp-header__book lp-cta"
-          data-cta
-          data-package-id="single-session"
-          data-package-label="Full Body Laser — $150/session"
-        >
-          Book now
-        </button>
-      </header>
-
       <div class="lp-hero__copy">
         <p class="lp-badge">Limited time offer</p>
         <h1>
@@ -95,7 +84,7 @@ const proofImages = [
 
         <button
           type="button"
-          class="lp-btn lp-btn--red lp-cta"
+          class="lp-btn lp-btn--gold lp-cta"
           data-cta
           data-package-id="single-session"
           data-package-label="Full Body Laser — $150/session"
@@ -327,7 +316,7 @@ const proofImages = [
           <span class="field-error" data-error-for="phone" hidden></span>
         </label>
         <p class="form-status" data-form-status hidden></p>
-        <button type="submit" class="lp-btn lp-btn--red lp-btn--full">
+        <button type="submit" class="lp-btn lp-btn--gold lp-btn--full">
           Claim my offer
           <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -366,39 +355,6 @@ const proofImages = [
       </button>
     </div>
   </section>
-
-  <footer class="lp-footer">
-    <div class="lp-shell lp-footer__grid">
-      <div class="lp-footer__brand">
-        <div class="lp-footer__brand-lockup">
-          <img src="/images/logo.png" alt="" width="1024" height="571" />
-          <p>{site.tagline}</p>
-        </div>
-      </div>
-      <div class="lp-footer__meta">
-        <div class="lp-footer__social">
-          <a href={site.facebookUrl} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-            <img src="/images/offers/icons/facebook.svg" alt="" width="24" height="24" />
-          </a>
-          <a href={site.instagramUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-            <img src="/images/offers/icons/instagram.svg" alt="" width="24" height="24" />
-          </a>
-        </div>
-        <div class="lp-footer__contact">
-          <p class="lp-footer__name">{site.name}</p>
-          <p>
-            {site.address}<br />
-            Contact : <a href={`tel:${site.phone}`}>{site.phone}</a><br />
-            Email : <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            Web: <a href={site.url}>{site.web}</a>
-          </p>
-        </div>
-      </div>
-    </div>
-    <p class="lp-footer__copy">
-      Copyright © {new Date().getFullYear()} TLWC. All Rights Reserved.
-    </p>
-  </footer>
 
   <dialog class="lp-modal" data-lead-modal aria-labelledby="lp-modal-title">
     <div class="lp-modal__panel">
@@ -440,7 +396,7 @@ const proofImages = [
           <span class="field-error" data-error-for-modal="phone" hidden></span>
         </label>
         <p class="form-status" data-form-status-modal hidden></p>
-        <button type="submit" class="lp-btn lp-btn--red lp-btn--full">
+        <button type="submit" class="lp-btn lp-btn--gold lp-btn--full">
           Claim my offer
           <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -451,7 +407,7 @@ const proofImages = [
   <div class="lp-sticky" data-sticky-cta hidden>
     <button
       type="button"
-      class="lp-btn lp-btn--red lp-btn--full lp-cta"
+      class="lp-btn lp-btn--gold lp-btn--full lp-cta"
       data-cta
       data-package-id="single-session"
       data-package-label="Full Body Laser — $150/session"
@@ -460,7 +416,8 @@ const proofImages = [
       <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
-</OffersLayout>
+  </div>
+</BaseLayout>
 
 <script>
   const POPUP_DELAY_MS = 15000;
@@ -776,6 +733,22 @@ const proofImages = [
 </script>
 
 <style>
+  .offers-page {
+    --lp-cream: var(--color-cream);
+    --lp-cream-warm: #f9efe5;
+    --lp-cream-card: #fbf2e9;
+    --lp-ink: var(--color-ink);
+    --lp-red: var(--color-gold);
+    --lp-red-dark: var(--color-gold-deep);
+    --lp-gold: var(--color-gold);
+    --lp-gold-soft: var(--color-gold-soft);
+    --lp-muted: var(--color-muted);
+    --lp-navy: var(--color-ink);
+    --lp-gutter: var(--gutter);
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+
   .visually-hidden {
     position: absolute;
     width: 1px;
@@ -823,22 +796,13 @@ const proofImages = [
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
-  .lp-btn--red {
-    background: var(--lp-red);
-    color: var(--color-white);
-  }
-
-  .lp-btn--red:hover {
-    background: var(--lp-red-dark);
-  }
-
   .lp-btn--gold {
     background: var(--lp-gold);
     color: var(--color-white);
   }
 
   .lp-btn--gold:hover {
-    background: #7a5d2a;
+    background: var(--color-gold-deep);
   }
 
   .lp-btn--outline {
@@ -849,7 +813,7 @@ const proofImages = [
 
   .lp-btn--outline:hover {
     background: var(--color-white);
-    color: var(--lp-red-dark);
+    color: var(--lp-gold);
   }
 
   .lp-btn--full {
@@ -893,7 +857,7 @@ const proofImages = [
     position: relative;
     isolation: isolate;
     overflow: clip;
-    min-height: min(100vh, 67.5rem);
+    min-height: min(92svh, 58rem);
     background: var(--lp-cream-warm);
   }
 
@@ -915,37 +879,8 @@ const proofImages = [
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    min-height: min(100vh, 67.5rem);
+    min-height: min(92svh, 58rem);
     width: 100%;
-  }
-
-  .lp-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-shrink: 0;
-    padding: 1rem var(--lp-gutter) 0.5rem;
-  }
-
-  .lp-header__logo img {
-    width: clamp(8.5rem, 16vw, 12rem);
-    height: auto;
-    display: block;
-  }
-
-  .lp-header__book {
-    min-height: 3rem;
-    padding: 0.65rem 1.35rem;
-    border: 2px solid var(--color-white);
-    border-radius: 0.45rem;
-    background: var(--color-black);
-    color: var(--color-white);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
   }
 
   .lp-hero__copy {
@@ -953,7 +888,7 @@ const proofImages = [
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 1rem var(--lp-gutter) 3.5rem;
+    padding: 2.5rem var(--lp-gutter) 3.5rem;
     max-width: min(42rem, 100%);
     box-sizing: border-box;
   }
