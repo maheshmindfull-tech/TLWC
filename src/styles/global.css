@@ -1,0 +1,230 @@
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-ink: #1c1c1c;
+  --color-ink-soft: #1c1917;
+  --color-gold: #c38b41;
+  --color-gold-figma: #d3bd67; /* circular seal from Figma */
+  --color-gold-soft: #d3bd67;
+  --color-gold-deep: #937a4e;
+  --color-gold-bright: #f7c31e;
+  --color-cream: #f7f4ef;
+  --color-cream-mute: #ebe6dc;
+  --color-muted: #6b6b6b;
+  --color-border: #e5e0d6;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+  --ticker-height: 2.875rem; /* 46px */
+  --nav-height: 8.0625rem; /* 129px — Figma 1920 */
+  --header-offset: calc(var(--ticker-height) + var(--nav-height));
+  --nav-overlay-pad: 0px;
+  --artboard: 120rem; /* 1920px */
+  --max: 120rem;
+  --content: 95rem; /* ~1520 */
+  --gutter: clamp(1.25rem, 5.2vw, 10.6875rem); /* ~171–208px at 1920 */
+  --section-pad-y: clamp(3rem, 6vw, 6.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-ink);
+  background: var(--color-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.8125rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.25rem;
+  border: 1.5px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-white);
+  opacity: 1;
+}
+
+  .btn--gold {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-white);
+    font-weight: 600;
+  }
+
+  .btn--gold:hover {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-soft);
+    color: var(--color-ink);
+  }
+
+.btn--dark {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.btn--dark:hover {
+  background: #333;
+  border-color: #333;
+  color: var(--color-white);
+}
+
+.btn--light {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.section {
+  padding: var(--section-pad-y) var(--gutter);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.form-status {
+  color: var(--color-gold-deep);
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --ticker-height: 2.25rem;
+    --nav-height: 4.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: clamp(1rem, 4vw, 2rem);
+    --nav-height: 4.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 1rem;
+  }
+
+  .btn {
+    min-height: 2.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.page-home .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+}
+
+.page-home .nav-shell {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(28, 28, 28, 0.06);
+  backdrop-filter: blur(12px);
+}

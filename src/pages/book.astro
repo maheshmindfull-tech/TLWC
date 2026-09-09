@@ -1,0 +1,738 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import { serviceCategories } from "../data/services";
+
+const bookCards = [
+  { slug: "hair", title: "Hair", hint: "Balayage, smoothing & luxury cuts" },
+  { slug: "nails", title: "Nails", hint: "Manicures, pedicures & nail art" },
+  { slug: "lashes", title: "Lashes", hint: "Premium extensions & lifts" },
+  { slug: "brows", title: "Brows", hint: "Symmetry, shaping & lamination" },
+  { slug: "advanced-facials", title: "Facials", hint: "OxyGeneo & deep hydration" },
+  { slug: "med-spa", title: "MedSpa", hint: "Clinical skincare & therapy" },
+  {
+    slug: "injectables-aesthetics",
+    title: "Injectables",
+    hint: "Wrinkle relaxers & volume recovery",
+  },
+  { slug: "laser-treatments", title: "Laser", hint: "Advanced hair removal & therapy" },
+  {
+    slug: "skin-rejuvenation",
+    title: "Skin Rejuvenation",
+    hint: "Collagen & micro-needling",
+  },
+];
+
+const serviceOptions = bookCards.map((card) => {
+  const cat = serviceCategories.find((c) => c.slug === card.slug);
+  return {
+    value: cat?.label ?? card.title,
+    title: card.title,
+    hint: card.hint,
+    slug: card.slug,
+  };
+});
+---
+
+<BaseLayout title={`Book Appointment | ${site.shortName}`}>
+  <section class="book-hero">
+    <img src="/images/book/hero.png" alt="" width="1920" height="945" />
+    <div class="book-hero__content">
+      <h1>YOUR TIME. YOUR TREATMENT. YOUR TLWC.</h1>
+      <p class="book-hero__lead">Book Your Experience</p>
+      <p>
+        Choose your service and preferred appointment time. Effortless beauty,
+        tailored perfectly to you.
+      </p>
+    </div>
+  </section>
+
+  <section class="book section" aria-label="Appointment request form">
+    <div class="book__steps container" aria-hidden="true">
+      <span class="is-active"><strong>1</strong> Choose Service</span>
+      <span><strong>2</strong> Date &amp; Time</span>
+      <span><strong>3</strong> Your Details</span>
+    </div>
+
+    <form class="book__form container" method="POST" action="/api/book">
+      <div class="book__grid">
+        <div class="book__left">
+          <h2>01. Select Your Treatment</h2>
+          <div class="book__services" data-book-service-cards>
+            {
+              serviceOptions.map((option, i) => (
+                <label class:list={["book__service", { "is-selected": i === 0 }]}>
+                  <input
+                    type="radio"
+                    name="service"
+                    value={option.value}
+                    required
+                    checked={i === 0}
+                    data-book-service-radio
+                  />
+                  <strong>{option.title}</strong>
+                  <span>{option.hint}</span>
+                </label>
+              ))
+            }
+          </div>
+
+          <div class="book__datetime">
+            <h2>02. Select Date &amp; Time</h2>
+            <div class="book__datetime-grid">
+              <div class="book__calendar" data-book-calendar>
+                <div class="book__cal-head">
+                  <p class="book__cal-month" data-cal-month>July 2026</p>
+                  <div class="book__cal-nav">
+                    <button type="button" data-cal-prev aria-label="Previous month">
+                      ‹
+                    </button>
+                    <button type="button" data-cal-next aria-label="Next month">
+                      ›
+                    </button>
+                  </div>
+                </div>
+                <div class="book__cal-weekdays" aria-hidden="true">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span>
+                  <span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="book__cal-grid" data-cal-grid></div>
+                <input type="hidden" name="preferredDate" data-book-date />
+                <input type="hidden" name="location" value={site.locationLabel} />
+              </div>
+              <div class="book__times">
+                <p>Available Times</p>
+                <div class="book__slots" data-book-times>
+                  {
+                    [
+                      "09:00 AM",
+                      "10:00 AM",
+                      "11:30 AM",
+                      "01:00 PM",
+                      "02:30 PM",
+                      "04:00 PM",
+                      "05:30 PM",
+                      "07:00 PM",
+                    ].map((slot, i) => (
+                      <label class:list={["book__slot", { "is-selected": i === 0 }]}>
+                        <input
+                          type="radio"
+                          name="preferredTime"
+                          value={slot}
+                          required
+                          checked={i === 0}
+                          data-book-time
+                        />
+                        {slot}
+                      </label>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book__details">
+          <h2>03. Enter Your Details</h2>
+          <div class="book__row">
+            <label class="book__field">
+              <span class="book__label">First Name</span>
+              <input type="text" name="firstName" required autocomplete="given-name" placeholder="Name" />
+            </label>
+            <label class="book__field">
+              <span class="book__label">Last Name</span>
+              <input type="text" name="lastName" required autocomplete="family-name" placeholder="Name" />
+            </label>
+          </div>
+          <div class="book__row">
+            <label class="book__field">
+              <span class="book__label">Email Address</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+            </label>
+            <label class="book__field">
+              <span class="book__label">Phone Number</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="(555) 000-0000" />
+            </label>
+          </div>
+          <div class="book__row book__row--three">
+            <label class="book__field">
+              <span class="book__label">Selected Service</span>
+              <input type="text" readonly data-overview-service tabindex="-1" value="Hair" />
+            </label>
+            <label class="book__field">
+              <span class="book__label">Appointment Date</span>
+              <input type="text" readonly data-overview-date tabindex="-1" placeholder="Select a date" />
+            </label>
+            <label class="book__field">
+              <span class="book__label">Preferred Time</span>
+              <input type="text" readonly data-overview-time tabindex="-1" value="09:00 AM" />
+            </label>
+          </div>
+          <label class="book__field">
+            <span class="book__label">Additional Notes (Optional)</span>
+            <textarea name="notes" rows="4" placeholder="Any specific requests, hair length details, or technician preferences..."></textarea>
+          </label>
+          <p class="form-status" data-form-status hidden></p>
+          <div class="book__actions">
+            <button class="btn btn--dark" type="submit">CONTINUE TO BOOKING</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector(".book__form");
+  const status = document.querySelector("[data-form-status]");
+  const serviceRadios = [...document.querySelectorAll("[data-book-service-radio]")];
+  const dateInput = document.querySelector("[data-book-date]");
+  const overviewService = document.querySelector("[data-overview-service]");
+  const overviewDate = document.querySelector("[data-overview-date]");
+  const overviewTime = document.querySelector("[data-overview-time]");
+  const timeRadios = [...document.querySelectorAll("[data-book-time]")];
+
+  const monthLabel = document.querySelector("[data-cal-month]");
+  const grid = document.querySelector("[data-cal-grid]");
+  const prevBtn = document.querySelector("[data-cal-prev]");
+  const nextBtn = document.querySelector("[data-cal-next]");
+
+  const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+
+  let view = new Date();
+  view.setDate(1);
+  let selected = "";
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const toKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+
+  const formatDisplay = (key) => {
+    if (!key) return "";
+    const [y, m, d] = key.split("-").map(Number);
+    return `${monthNames[m - 1]} ${d}, ${y}`;
+  };
+
+  const syncOverview = () => {
+    const checked = serviceRadios.find((r) => r.checked);
+    const time = timeRadios.find((r) => r.checked);
+    if (overviewService) {
+      const label = checked?.closest(".book__service")?.querySelector("strong");
+      overviewService.value = label?.textContent || "";
+    }
+    if (overviewDate) overviewDate.value = formatDisplay(selected);
+    if (overviewTime) overviewTime.value = time?.value || "";
+  };
+
+  const renderCalendar = () => {
+    if (!grid || !monthLabel) return;
+    const year = view.getFullYear();
+    const month = view.getMonth();
+    monthLabel.textContent = `${monthNames[month]} ${year}`;
+
+    const firstDow = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    grid.replaceChildren();
+
+    for (let i = 0; i < firstDow; i++) {
+      const empty = document.createElement("span");
+      empty.className = "book__cal-empty";
+      grid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const key = toKey(year, month, day);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "book__cal-day";
+      btn.textContent = String(day);
+      btn.dataset.date = key;
+
+      const date = new Date(year, month, day);
+      if (date < today) {
+        btn.disabled = true;
+        btn.classList.add("is-past");
+      }
+      if (key === selected) btn.classList.add("is-selected");
+
+      btn.addEventListener("click", () => {
+        selected = key;
+        if (dateInput) dateInput.value = key;
+        renderCalendar();
+        syncOverview();
+      });
+
+      grid.appendChild(btn);
+    }
+  };
+
+  serviceRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      document.querySelectorAll(".book__service").forEach((card) => {
+        card.classList.toggle(
+          "is-selected",
+          card.querySelector("input")?.checked === true,
+        );
+      });
+      syncOverview();
+    });
+  });
+
+  timeRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      document.querySelectorAll(".book__slot").forEach((slot) => {
+        slot.classList.toggle(
+          "is-selected",
+          slot.querySelector("input")?.checked === true,
+        );
+      });
+      syncOverview();
+    });
+  });
+
+  prevBtn?.addEventListener("click", () => {
+    view.setMonth(view.getMonth() - 1);
+    renderCalendar();
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    view.setMonth(view.getMonth() + 1);
+    renderCalendar();
+  });
+
+  renderCalendar();
+  syncOverview();
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+    if (!selected) {
+      status.hidden = false;
+      status.textContent = "Please select an appointment date.";
+      return;
+    }
+    status.hidden = false;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error("failed");
+      status.textContent =
+        "Request received. We will confirm your appointment shortly.";
+      form.reset();
+      selected = "";
+      if (dateInput) dateInput.value = "";
+      document.querySelectorAll(".book__service").forEach((card, i) => {
+        card.classList.toggle("is-selected", i === 0);
+      });
+      document.querySelectorAll(".book__slot").forEach((slot, i) => {
+        slot.classList.toggle("is-selected", i === 0);
+      });
+      renderCalendar();
+      syncOverview();
+    } catch {
+      status.textContent =
+        "We could not send your request right now. Please email info@tlwccanada.ca or call us.";
+    }
+  });
+</script>
+
+<style>
+  .book-hero {
+    position: relative;
+    min-height: 32rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1c1b19;
+  }
+
+  .book-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .book-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+  }
+
+  .book-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 88rem;
+    padding: clamp(8rem, 16vw, 14rem) var(--gutter) 4.5rem;
+  }
+
+  .book-hero h1 {
+    font-size: clamp(2.2rem, 5.2vw, 6.1rem);
+    color: #f5f5f5;
+    line-height: 0.99;
+    margin: 0 0 0.85rem;
+    max-width: 55rem;
+  }
+
+  .book-hero__lead {
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .book-hero p:last-child {
+    max-width: 42rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .book {
+    background: #f4f0e8;
+    color: var(--color-ink);
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .book__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    color: #777;
+  }
+
+  .book__steps span.is-active {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .book__steps strong {
+    color: var(--color-gold-deep);
+    margin-right: 0.35rem;
+  }
+
+  .book__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+    max-width: 105rem;
+    margin: 0 auto;
+  }
+
+  .book__datetime h2,
+  .book__details h2,
+  .book__left h2 {
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .book__datetime {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid #e6dec0;
+  }
+
+  .book__datetime-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 40.5rem) minmax(0, 30rem);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .book__times p {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .book__slots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .book__slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    border: 1px solid #e6dec0;
+    border-radius: 0.35rem;
+    background: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .book__slot input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .book__slot.is-selected {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 1px var(--color-gold);
+  }
+
+  .book__details {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid #e6dec0;
+  }
+
+  .book__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .book__row--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .book__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  .book__actions .btn {
+    min-width: 14.7rem;
+    min-height: 3.3rem;
+    border-radius: 0.35rem;
+    letter-spacing: 0.06em;
+  }
+
+  .book__services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .book__service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .book__service input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .book__service.is-selected {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 1px var(--color-gold);
+  }
+
+  .book__service.is-selected::after {
+    content: "Selected";
+    color: var(--color-gold-deep);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .book__service strong {
+    font-size: 0.95rem;
+  }
+
+  .book__service span {
+    font-size: 0.85rem;
+    color: #777;
+  }
+
+  .book__calendar {
+    background: #fff;
+    border: 1px solid #e6dec0;
+    border-radius: var(--radius);
+    padding: 1.15rem;
+  }
+
+  .book__cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+
+  .book__cal-month {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .book__cal-nav {
+    display: flex;
+    gap: 0.15rem;
+  }
+
+  .book__cal-nav button {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-gold-deep);
+    font-size: 1.35rem;
+    cursor: pointer;
+  }
+
+  .book__cal-weekdays,
+  .book__cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.2rem;
+  }
+
+  .book__cal-weekdays {
+    margin-bottom: 0.35rem;
+  }
+
+  .book__cal-weekdays span {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.35rem 0;
+  }
+
+  .book__cal-day,
+  .book__cal-empty {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+
+  .book__cal-day {
+    cursor: pointer;
+    border-radius: 0.2rem;
+    color: var(--color-gold-deep);
+  }
+
+  .book__cal-day:hover:not(:disabled) {
+    background: #f5ecd5;
+  }
+
+  .book__cal-day.is-selected {
+    background: var(--color-gold);
+    color: #000;
+    font-weight: 600;
+  }
+
+  .book__cal-day.is-past,
+  .book__cal-day:disabled {
+    color: #c5c5c5;
+    cursor: default;
+  }
+
+  .book__right {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .book__personal-head p {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #999;
+  }
+
+  .book__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .book__label {
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .book__form input,
+  .book__form textarea {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #cfcfcf;
+    border-radius: 0.45rem;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    min-height: 2.85rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .book__form textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+
+  .form-status {
+    margin: 0;
+    color: var(--color-gold-deep);
+  }
+
+  @media (max-width: 1100px) {
+    .book__services,
+    .book__datetime-grid,
+    .book__row--three {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .book__services,
+    .book__datetime-grid,
+    .book__row,
+    .book__row--three,
+    .book__slots {
+      grid-template-columns: 1fr;
+    }
+
+    .book__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

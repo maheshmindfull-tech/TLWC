@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Page not found | ${site.shortName}`}>
+  <section class="not-found section">
+    <h1>Page not found</h1>
+    <p>The page you are looking for is not available.</p>
+    <a class="btn" href="/">Back to home</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: calc(var(--nav-overlay-pad) + clamp(3rem, 8vw, 6rem));
+  }
+
+  .not-found h1 {
+    color: var(--color-gold);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+</style>

@@ -1,0 +1,24 @@
+{
+  "name": "tlwc",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:cf": "astro build && wrangler dev",
+    "preview:upload": "astro build && wrangler versions upload",
+    "deploy": "astro build && wrangler deploy",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.1.7",
+    "astro": "^7.1.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.118.0"
+  }
+}

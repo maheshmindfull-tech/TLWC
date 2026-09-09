@@ -1,0 +1,1573 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const stats = [
+  { value: "2000+", label: "Treatments Completed" },
+  { value: "50+", label: "Treatments & Services" },
+  { value: "12+", label: "Years of Excellence" },
+  { value: "4.9★", label: "Patient Rating" },
+];
+
+const treatmentTabs = [
+  "All Treatments",
+  "Injectables",
+  "Skin",
+  "Body",
+  "Hair",
+  "Wellness",
+];
+
+const treatments = [
+  {
+    title: "Botox",
+    body: "Smooth fine lines and wrinkles seamlessly.",
+    href: "/services/wrinkle-relaxers",
+    tag: "Injectables",
+    image: "/images/home/tx-botox.png",
+  },
+  {
+    title: "Dermal Fillers",
+    body: "Restore volume and structural symmetry naturally.",
+    href: "/services/dermal-fillers",
+    tag: "Injectables",
+    image: "/images/home/tx-fillers.png",
+  },
+  {
+    title: "Lip Enhancement",
+    body: "Define contour and volume with subtle artistry.",
+    href: "/services/dermal-fillers",
+    tag: "Injectables",
+    image: "/images/home/tx-lips.png",
+  },
+  {
+    title: "Skin Rejuvenation",
+    body: "Revitalize texture, tone, and skin radiance.",
+    href: "/services/skin-rejuvenation",
+    tag: "Skin",
+    image: "/images/home/tx-skin.png",
+  },
+  {
+    title: "Laser Treatments",
+    body: "Target imperfections with medical-grade precision.",
+    href: "/services/laser-treatments",
+    tag: "Body",
+    image: "/images/home/tx-laser.png",
+  },
+  {
+    title: "Body Contouring",
+    body: "Sculpt and refine silhouettes without downtime.",
+    href: "/services/med-spa",
+    tag: "Body",
+    image: "/images/home/tx-body.png",
+  },
+  {
+    title: "Hair Restoration",
+    body: "Stimulate natural thickness and follicle health.",
+    href: "/services/hair",
+    tag: "Hair",
+    image: "/images/home/tx-hair.png",
+  },
+  {
+    title: "Chemical Peels",
+    body: "Exfoliate deeply for freshly renewed glowing skin.",
+    href: "/services/med-spa",
+    tag: "Skin",
+    image: "/images/home/tx-peels.png",
+  },
+];
+
+const reviews = [
+  {
+    quote:
+      "The results are so natural! Everyone at the clinic is so gentle and explains the entire medical process thoroughly.",
+    name: "Eleanor Vance",
+  },
+  {
+    quote:
+      "As a fellow medical professional, I am highly impressed by their cleanliness, advanced technology, and professional ethic.",
+    name: "Dr. Marcus Thorne",
+  },
+  {
+    quote:
+      "Absolute best lip fillers I have ever had. Masterful contouring and practically zero swelling. Highly recommended.",
+    name: "Sophia Martinez",
+  },
+  {
+    quote:
+      "Their skin rejuvenation package completely resolved my pigmentation. Friendly staff and gorgeous peaceful environment.",
+    name: "Clara Holloway",
+  },
+  {
+    quote:
+      "Incredible attention to detail. They advised against unnecessary treatments and focused only on what truly enhanced my features.",
+    name: "Liam O'Connor",
+  },
+  {
+    quote:
+      "Luxury treatment from the moment you step in. The consultants are true artists who respect your natural features.",
+    name: "Julianne Dubois",
+  },
+];
+
+const journey = [
+  {
+    step: "01",
+    title: "Consultation",
+    body: "A detailed aesthetic analysis of your unique features and customized goals to draft your individual medical pathway.",
+  },
+  {
+    step: "02",
+    title: "Personalized Treatment",
+    body: "Precise, comfortable care utilizing premier products and gold-standard technology administered by certified doctors.",
+  },
+  {
+    step: "03",
+    title: "Follow-Up & Care",
+    body: "Comprehensive clinical recovery guides and strategic checkups ensuring long-term, beautiful safety.",
+  },
+];
+
+const pillars = [
+  {
+    title: "Expert Practitioners",
+    body: "Board-certified doctors leading your beauty care.",
+  },
+  {
+    title: "Personalized Plans",
+    body: "Custom treatments unique to your face architecture.",
+  },
+  {
+    title: "Premium Technology",
+    body: "State of the art clinical tools.",
+  },
+  {
+    title: "Convenient Clinics",
+    body: "Relaxing prime locations nationwide.",
+  },
+  {
+    title: "Natural Results",
+    body: "Enhancements that look authentic and clean.",
+  },
+];
+
+const baTabs = ["All", "Face", "Lips", "Skin", "Body", "Injectables"];
+
+const beforeAfter = [
+  {
+    title: "Lip Rejuvenation",
+    body: "Structural symmetry and deep volume recovery.",
+    tag: "Lips",
+    before: "/images/home/ba-lips-before.png",
+    after: "/images/home/ba-lips-after.png",
+  },
+  {
+    title: "Jawline Contouring",
+    body: "Jawline definition using advanced dense fillers.",
+    tag: "Face",
+    before: "/images/home/ba-jaw-before.png",
+    after: "/images/home/ba-jaw-after.png",
+  },
+  {
+    title: "Skin Tone Recovery",
+    body: "Hyper-pigmentation therapy with medical grade laser.",
+    tag: "Skin",
+    before: "/images/home/ba-skin-before.png",
+    after: "/images/home/ba-skin-after.png",
+  },
+];
+
+const socialCards = [
+  {
+    name: "Instagram",
+    handle: "@tlwc.canada",
+    href: site.instagramUrl,
+    qr: "/images/home/qr-instagram.png",
+  },
+  {
+    name: "Facebook",
+    handle: "TLWC Canada",
+    href: site.facebookUrl,
+    qr: "/images/home/qr-facebook.png",
+  },
+  {
+    name: "TikTok",
+    handle: "@tlwc.canada",
+    href: site.tiktokUrl,
+    qr: "/images/home/qr-tiktok.png",
+  },
+  {
+    name: "YouTube",
+    handle: "TLWC Canada",
+    href: site.youtubeUrl,
+    qr: "/images/home/qr-youtube.png",
+  },
+  {
+    name: "Google",
+    handle: "TLWC reviews",
+    href: site.mapsUrl,
+    qr: "/images/home/qr-google.png",
+  },
+];
+
+const faqs = [
+  {
+    q: "Which treatment is right for me?",
+    a: "Every treatment starts with a diagnostic consultation. We scan your skin topography to recommend the safest, most effective approach.",
+  },
+  {
+    q: "How do I prepare for my first injectable treatment?",
+    a: "Avoid alcohol, fish oils, and anti-inflammatory pills for 48 hours prior to minimize any tiny bruising risks.",
+  },
+  {
+    q: "How long do Dermal Filler results typically last?",
+    a: "Depending on chemical density and area, results safely last between 6 to 18 months.",
+  },
+  {
+    q: "Is there any clinical downtime for injectables?",
+    a: "Typically no. You may return to routine work immediately. Slight redness resolves in a few hours.",
+  },
+  {
+    q: "Are there any side effects I should be aware of?",
+    a: "Common side effects include mild swelling or tenderness, which usually subside within a few days. Serious reactions are rare but discussed during consultation.",
+  },
+];
+---
+
+<BaseLayout title={`${site.shortName} | Family Salon & MedSpa`}>
+  <section class="home-hero">
+    <img
+      class="home-hero__bg"
+      src="/images/home/hero-portrait-f949ed.png"
+      alt=""
+      width="1887"
+      height="929"
+    />
+    <div class="home-hero__content">
+      <h1>
+        <span class="home-hero__line">YOUR HAIR IS A</span>
+        <span class="home-hero__line home-hero__gold">CANVAS.</span>
+        <span class="home-hero__line"
+          ><span class="home-hero__gold">LET US</span> PAINT IT.</span
+        >
+      </h1>
+      <p>
+        Discover premium hair services designed around your style, your texture,
+        and your vision. From precision cuts and signature colour to smoothing
+        treatments and extensions, every detail is tailored to you.
+      </p>
+      <a class="btn btn--gold home-hero__cta" href="/book"
+        >BOOK YOUR HAIR TRANSFORMATION</a
+      >
+    </div>
+  </section>
+
+  <section class="home-stats" aria-label="Clinic statistics">
+    <div class="home-stats__inner">
+      {
+        stats.map((stat) => (
+          <div class="home-stats__item">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="home-clinical section" id="treatments">
+    <div class="home-clinical__head">
+      <p class="section-kicker">Clinical Excellence</p>
+      <h2>Advanced Aesthetic Treatments</h2>
+      <p class="section-lead">
+        Personalized treatments designed to enhance your features while
+        maintaining natural-looking results.
+      </p>
+    </div>
+
+    <div class="home-clinical__tabs" role="tablist" aria-label="Treatment filters">
+      {
+        treatmentTabs.map((tab, i) => (
+          <button
+            type="button"
+            class:list={["home-clinical__tab", { "is-active": i === 0 }]}
+            data-filter={tab}
+          >
+            {tab}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="home-clinical__grid">
+      {
+        treatments.map((item) => (
+          <article class="home-card" data-tag={item.tag}>
+            <a href={item.href} class="home-card__media">
+              <img src={item.image} alt="" width="343" height="257" loading="lazy" />
+            </a>
+            <div class="home-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <a href={item.href}>Learn More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="home-mid-cta">
+    <img src="/images/home/cta-skin.png" alt="" width="1536" height="672" />
+    <div class="home-mid-cta__content">
+      <h2>Not sure which treatment is right for you?</h2>
+      <p>
+        Work closely with our certified medical practitioners to identify your
+        concerns and curate a custom roadmap.
+      </p>
+      <a class="btn btn--light home-mid-cta__btn" href="/book">BOOK A CONSULTATION</a>
+    </div>
+  </section>
+
+  <section class="home-reviews section">
+    <div class="home-reviews__head">
+      <p class="section-kicker">Real Patient Stories</p>
+      <h2>1000+ Google Reviews</h2>
+      <p class="home-reviews__rating">★★★★★ 4.9/5 Overall Rating</p>
+    </div>
+    <div class="home-reviews__grid">
+      {
+        reviews.map((review) => (
+          <blockquote class="home-review">
+            <div class="home-review__top">
+              <p class="home-review__stars" aria-hidden="true">
+                ★★★★★
+              </p>
+              <span class="home-review__g" aria-hidden="true">G</span>
+            </div>
+            <p>“{review.quote}”</p>
+            <footer>
+              <strong>{review.name}</strong>
+              <span>Verified Patient</span>
+            </footer>
+          </blockquote>
+        ))
+      }
+    </div>
+    <a class="btn home-reviews__all" href={site.mapsUrl} target="_blank" rel="noreferrer"
+      >VIEW ALL REVIEWS</a
+    >
+  </section>
+
+  <section class="home-journey section">
+    <div class="home-journey__grid">
+      <figure class="home-journey__photo">
+        <img
+          src="/images/home/journey-photo.png"
+          alt="TLWC clients and team"
+          width="540"
+          height="660"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>LUMINAE</strong>
+          <span>NATURAL RADIANCE</span>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="section-kicker">Step-by-Step Excellence</p>
+        <h2>Your Journey to Radiance</h2>
+        <div class="home-journey__steps">
+          {
+            journey.map((item) => (
+              <article>
+                <span>{item.step}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <a class="btn btn--dark home-journey__cta" href="/book">START YOUR JOURNEY</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-edu">
+    <img src="/images/home/filler-skin.png" alt="" width="1536" height="672" loading="lazy" />
+    <div class="home-edu__content">
+      <p class="section-kicker">Educational Insight</p>
+      <h2>Dermal Filler Comparison Guide</h2>
+      <p>
+        Understand the differences between hyaluronic acid weights, clinical
+        placements, and expected longevities.
+      </p>
+      <a class="btn btn--light home-edu__btn" href="/services/dermal-fillers"
+        >EXPLORE FILLER OPTIONS</a
+      >
+    </div>
+  </section>
+
+  <section class="home-pillars">
+    <div class="home-pillars__grid">
+      {
+        pillars.map((item) => (
+          <article>
+            <span class="home-pillars__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  d="M12 3 5 6.2v5.3c0 4.4 3 7.7 7 9.5 4-1.8 7-5.1 7-9.5V6.2L12 3z"
+                ></path>
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  d="m8.6 12 2.2 2.2 4.6-4.8"
+                ></path>
+              </svg>
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="home-ba section">
+    <p class="section-kicker">Clinical Verification</p>
+    <h2>Before And After. Under Medical Supervision.</h2>
+    <p class="section-lead">
+      Honest results. No beauty filters, no skin manipulation. Real progress
+      achieved via professional therapy.
+    </p>
+    <div class="home-ba__tabs" role="tablist" aria-label="Before and after filters">
+      {
+        baTabs.map((tab, i) => (
+          <button
+            type="button"
+            class:list={["home-clinical__tab", { "is-active": i === 0 }]}
+            data-ba-filter={tab}
+          >
+            {tab}
+          </button>
+        ))
+      }
+    </div>
+    <div class="home-ba__track">
+      {
+        beforeAfter.map((item) => (
+          <article class="home-ba__card" data-ba-tag={item.tag}>
+            <div class="home-ba__media">
+              <img src={item.before} alt="" width="448" height="576" loading="lazy" />
+              <img src={item.after} alt="" width="448" height="576" loading="lazy" />
+              <span>BEFORE</span>
+              <span>AFTER</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="home-ba__note">
+      *Individual results may vary based on physiological factors, age, and
+      clinical starting points.
+    </p>
+  </section>
+
+  <section class="home-consult section" id="consult">
+    <div class="home-consult__grid">
+      <div>
+        <p class="section-kicker">Schedule An Appointment</p>
+        <h2>Book Your Free Consultation</h2>
+        <p>
+          Reserve your individual clinical analysis today. Our experts will
+          assess your skin structure and propose a personalized aesthetic plan
+          with no obligation.
+        </p>
+        <ul>
+          <li>Private 1-on-1 space with a Doctor</li>
+          <li>Advanced structural skin scan included</li>
+          <li>Completely custom therapy roadmap</li>
+        </ul>
+      </div>
+      <form class="home-consult__form" method="POST" action="/api/book">
+        <div class="home-consult__row">
+          <label>
+            First Name
+            <input type="text" name="firstName" required autocomplete="given-name" placeholder="Jane" />
+          </label>
+          <label>
+            Last Name
+            <input type="text" name="lastName" required autocomplete="family-name" placeholder="Doe" />
+          </label>
+        </div>
+        <label>
+          Email Address
+          <input type="email" name="email" required autocomplete="email" placeholder="jane.doe@example.com" />
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" name="phone" required autocomplete="tel" placeholder="(555) 000-0000" />
+        </label>
+        <label>
+          Treatment Interest
+          <select name="service" required>
+            <option value="" disabled selected>Select a treatment</option>
+            <option>Injectables &amp; Fillers</option>
+            <option>Hair</option>
+            <option>Laser</option>
+            <option>Skin Rejuvenation</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <p class="form-status" data-form-status hidden></p>
+        <button class="btn btn--dark home-consult__submit" type="submit">
+          BOOK MY CONSULTATION
+        </button>
+        <p class="home-consult__legal">
+          By submitting, you agree to our privacy policy. We strictly protect
+          medical confidentiality.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <section class="home-faq section">
+    <p class="section-kicker">Got Questions?</p>
+    <h2>Frequently Asked Questions</h2>
+    <div class="home-faq__list">
+      {
+        faqs.map((item) => (
+          <details class="home-faq__item" open>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="home-social section">
+    <p class="section-kicker">Join Our Community</p>
+    <h2>Connect With Us On Social Media</h2>
+    <div class="home-social__grid">
+      {
+        socialCards.map((card) => (
+          <a
+            class="home-social__card"
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="home-social__icon" aria-hidden="true">
+              {
+                card.name === "Instagram" ? (
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+                    <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                    <circle cx="16.6" cy="7.4" r="1" fill="currentColor"></circle>
+                  </svg>
+                ) : card.name === "Facebook" ? (
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M14.5 8.5V6.8c0-.7.5-1.3 1.2-1.3H17V3h-2.1C12.6 3 11 4.6 11 6.6v1.9H9v2.5h2V21h3.5v-10h2.3l.4-2.5h-2.7z"></path>
+                  </svg>
+                ) : card.name === "TikTok" ? (
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M14.2 3h2.6c.3 1.8 1.5 3.3 3.2 4v2.5a6.4 6.4 0 0 1-3.2-.9v6.7a6.8 6.8 0 1 1-6.8-6.8c.2 0 .5 0 .7.1v2.7a4.1 4.1 0 1 0 2.9 3.9V3z"></path>
+                  </svg>
+                ) : card.name === "YouTube" ? (
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.6 5.4 12 5.4 12 5.4s-6.6 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 2.2.4 8.8.4 8.8.4s6.6 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5V8.9l6.4 3.3-6.4 3.3z"></path>
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"></path>
+                  </svg>
+                )
+              }
+            </span>
+            <strong>{card.name}</strong>
+            <img src={card.qr} alt="" width="102" height="102" loading="lazy" />
+            <span>{card.handle}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = [...document.querySelectorAll("[data-filter]")];
+  const cards = [...document.querySelectorAll(".home-card[data-tag]")];
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const filter = tab.getAttribute("data-filter") || "All Treatments";
+      tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+      cards.forEach((card) => {
+        const tag = card.getAttribute("data-tag") || "";
+        if (filter === "All Treatments") {
+          card.removeAttribute("hidden");
+        } else {
+          card.toggleAttribute("hidden", tag !== filter);
+        }
+      });
+    });
+  });
+
+  const baTabsEl = [...document.querySelectorAll("[data-ba-filter]")];
+  const baCards = [...document.querySelectorAll(".home-ba__card[data-ba-tag]")];
+  baTabsEl.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const filter = tab.getAttribute("data-ba-filter") || "All";
+      baTabsEl.forEach((t) => t.classList.toggle("is-active", t === tab));
+      baCards.forEach((card) => {
+        const tag = card.getAttribute("data-ba-tag") || "";
+        card.toggleAttribute("hidden", filter !== "All" && tag !== filter);
+      });
+    });
+  });
+  const form = document.querySelector(".home-consult__form");
+  const status = document.querySelector("[data-form-status]");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error("failed");
+      status.textContent = "Thank you. We will confirm your consultation shortly.";
+      form.reset();
+    } catch {
+      status.textContent =
+        "We could not send your request right now. Please email info@tlwccanada.ca or call us.";
+    }
+  });
+</script>
+
+<style>
+  .section-kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a89a8a;
+  }
+
+  .section-lead {
+    max-width: 42rem;
+    margin: 0 auto;
+    color: #6e6a64;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .home-clinical__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .home-hero {
+    position: relative;
+    min-height: 100svh;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #130f0b;
+  }
+
+  .home-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    pointer-events: none;
+  }
+
+  .home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(19, 15, 11, 0.18);
+    pointer-events: none;
+  }
+
+  .home-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+    padding: calc(var(--header-offset) + clamp(1.25rem, 4vh, 2.75rem))
+      var(--gutter) 3.5rem;
+  }
+
+  .home-hero h1 {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.4rem, 4.2vw, 5.25rem);
+    font-weight: 500;
+    line-height: 0.98;
+    margin-bottom: 1.35rem;
+  }
+
+  .home-hero__line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .home-hero__gold {
+    color: var(--color-gold);
+  }
+
+  .home-hero p {
+    max-width: 38.875rem;
+    margin-bottom: 1.75rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .home-hero__cta {
+    min-width: min(100%, 39.1875rem);
+    min-height: 4.125rem;
+    font-size: 0.95rem;
+  }
+
+  .home-stats {
+    background: var(--color-gold-deep);
+    color: var(--color-white);
+    min-height: 13.625rem;
+    display: flex;
+    align-items: center;
+    padding: 3.25rem var(--gutter);
+  }
+
+  .home-stats__inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .home-stats__item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .home-stats__item strong {
+    font-family: var(--font-body);
+    font-size: clamp(2.4rem, 4vw, 4.875rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .home-stats__item span {
+    font-size: 0.85rem;
+    max-width: 8rem;
+    line-height: 1.3;
+  }
+
+  .home-clinical {
+    background: var(--color-white);
+    text-align: center;
+  }
+
+  .home-clinical h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.15;
+    color: #1c1b19;
+  }
+
+  .home-reviews h2,
+  .home-ba h2,
+  .home-faq h2,
+  .home-social h2,
+  .home-edu h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.15;
+    color: #1c1b19;
+  }
+
+  .home-journey h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.15;
+    color: #1c1b19;
+  }
+
+  .home-clinical__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 3rem 0 3.7rem;
+  }
+
+  .home-clinical__tab {
+    min-height: 3.0625rem;
+    padding: 0.7rem 1.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .home-clinical__tab.is-active {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .home-clinical__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.2rem 1.5rem;
+    text-align: left;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .home-card {
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .home-card__media {
+    display: block;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .home-card__media img {
+    width: 100%;
+    aspect-ratio: 343 / 257;
+    object-fit: cover;
+  }
+
+  .home-card__body {
+    padding: 1rem 1.25rem 0;
+  }
+
+  .home-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.6875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .home-card p {
+    color: var(--color-muted);
+    margin-bottom: 0.7rem;
+    min-height: 0;
+    font-size: 0.9rem;
+  }
+
+  .home-card a:not(.home-card__media) {
+    color: var(--color-gold);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .home-mid-cta,
+  .home-edu {
+    position: relative;
+    min-height: 26.8125rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #3a2d22;
+  }
+
+  .home-edu {
+    min-height: 36rem;
+  }
+
+  .home-mid-cta > img,
+  .home-edu > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-edu::after,
+  .home-mid-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 14, 8, 0.38);
+    pointer-events: none;
+  }
+
+  .home-mid-cta__content,
+  .home-edu__content {
+    position: relative;
+    z-index: 1;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+    text-align: center;
+  }
+
+  .home-mid-cta h2,
+  .home-edu h2 {
+    color: var(--color-white);
+    margin-bottom: 0.85rem;
+    font-family: var(--font-display);
+  }
+
+  .home-edu h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+
+  .home-mid-cta p,
+  .home-edu p {
+    margin: 0 auto 1.5rem;
+    max-width: 34rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .home-mid-cta .section-kicker,
+  .home-edu .section-kicker {
+    color: var(--color-gold-bright);
+  }
+
+  .home-mid-cta__btn,
+  .home-edu__btn {
+    border-radius: 999px;
+    min-width: 16rem;
+  }
+
+  .home-reviews__all,
+  .home-journey__cta {
+    border-radius: 999px;
+    min-width: 11.8125rem;
+    min-height: 2.8125rem;
+    padding-inline: 1.75rem;
+  }
+
+  .home-reviews__all {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .home-reviews {
+    background: var(--color-white);
+    text-align: center;
+  }
+
+  .home-reviews__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .home-reviews__rating {
+    margin: 0.75rem 0 2rem;
+    color: var(--color-muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .home-reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    text-align: left;
+    max-width: var(--content);
+    margin: 0 auto 2rem;
+  }
+
+  .home-review {
+    margin: 0;
+    padding: 1.75rem;
+    background: var(--color-cream);
+    border: 0;
+    border-radius: 0.5rem;
+    min-height: 14.25rem;
+  }
+
+  .home-review__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .home-review__stars {
+    color: var(--color-gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0 !important;
+  }
+
+  .home-review__g {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #f1f3f4;
+    color: #4285f4;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .home-review p {
+    color: var(--color-ink);
+    margin-bottom: 1rem;
+    line-height: 1.55;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+  }
+
+  .home-review footer {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+
+  .home-review strong {
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+  }
+
+  .home-review span {
+    color: var(--color-gold-deep);
+    font-size: 0.8rem;
+  }
+
+  .home-journey__grid {
+    display: grid;
+    grid-template-columns: minmax(16rem, 33.75rem) 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .home-journey__photo {
+    position: relative;
+    margin: 0;
+  }
+
+  .home-journey__photo img {
+    width: 100%;
+    border-radius: 1.25rem;
+    object-fit: cover;
+    aspect-ratio: 540 / 640;
+  }
+
+  .home-journey__photo figcaption {
+    position: absolute;
+    top: 1.35rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--color-white);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .home-journey__photo strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+  }
+
+  .home-journey__photo span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+  }
+
+  .home-journey__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 1.75rem 0 2rem;
+  }
+
+  .home-journey__steps article {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .home-journey__steps span {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--color-gold);
+  }
+
+  .home-journey__steps h3 {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .home-journey__steps p {
+    color: var(--color-muted);
+  }
+
+  .home-pillars {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    min-height: 16.4375rem;
+    display: flex;
+    align-items: center;
+    padding: 3.75rem var(--gutter);
+  }
+
+  .home-pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .home-pillars__grid article {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .home-pillars__icon {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-gold);
+  }
+
+  .home-pillars__grid h3 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .home-pillars__grid p {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .home-ba {
+    text-align: center;
+    background: var(--color-white);
+  }
+
+  .home-ba h2 {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-ba__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 1.75rem 0 1.75rem;
+  }
+
+  .home-ba__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: var(--content);
+    margin: 0 auto 1.25rem;
+    text-align: left;
+  }
+
+  .home-ba__card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 0.85rem 0 0.35rem;
+  }
+
+  .home-ba__card p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .home-ba__media {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+  }
+
+  .home-ba__media img {
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+  }
+
+  .home-ba__media span {
+    position: absolute;
+    bottom: 0.65rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--color-white);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+
+  .home-ba__media span:first-of-type {
+    left: 0.65rem;
+  }
+
+  .home-ba__media span:last-of-type {
+    right: 0.65rem;
+  }
+
+  .home-ba__note {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  .home-consult {
+    background: var(--color-gold-deep);
+    color: var(--color-white);
+  }
+
+  .home-consult .section-kicker {
+    color: var(--color-gold-bright);
+  }
+
+  .home-consult h2 {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    max-width: 12ch;
+  }
+
+  .home-consult__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .home-consult__grid > div > p:not(.section-kicker) {
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 32rem;
+  }
+
+  .home-consult ul {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .home-consult li {
+    padding-left: 1.35rem;
+    position: relative;
+    color: var(--color-white);
+  }
+
+  .home-consult li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .home-consult__form {
+    background: var(--color-white);
+    border-radius: 1.15rem;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    color: var(--color-ink);
+  }
+
+  .home-consult__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .home-consult__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .home-consult__form input,
+  .home-consult__form select {
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  .home-consult__submit {
+    width: 100%;
+    border-radius: 999px;
+    min-height: 3.1rem;
+  }
+
+  .home-consult__legal {
+    margin-top: 0.85rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .home-faq {
+    text-align: center;
+    background: var(--color-cream);
+  }
+
+  .home-faq__list {
+    margin: 2rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 73rem;
+    text-align: left;
+  }
+
+  .home-faq__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.35rem;
+    background: var(--color-cream);
+  }
+
+  .home-faq__item summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    padding-right: 2rem;
+    position: relative;
+  }
+
+  .home-faq__item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #b0aaa0;
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  .home-faq__item[open] summary::after {
+    content: "–";
+  }
+
+  .home-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .home-faq__item p {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .home-social {
+    text-align: center;
+    background: var(--color-gold-deep);
+    color: var(--color-white);
+  }
+
+  .home-social h2 {
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  .home-social .section-kicker {
+    color: var(--color-gold-bright);
+  }
+
+  .home-social__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+    max-width: var(--content);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-social__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 0.85rem 1.1rem;
+    background: var(--color-white);
+    color: var(--color-ink);
+    border-radius: 0.85rem;
+  }
+
+  .home-social__card strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+  }
+
+  .home-social__icon {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-ink);
+  }
+
+  .home-social__card img {
+    width: 6.375rem;
+    height: 6.375rem;
+  }
+
+  .home-social__card span {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 1440px) and (min-height: 1100px) {
+    .home-hero {
+      min-height: 59.0625rem;
+    }
+
+    .home-hero__content {
+      padding: calc(var(--header-offset) + 4.5rem) var(--gutter) 4rem;
+    }
+
+    .home-hero h1 {
+      font-size: 6.1875rem;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .home-hero {
+      min-height: 38rem;
+    }
+
+    .home-hero__bg {
+      width: 100%;
+      opacity: 0.38;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .home-hero__content {
+      padding-top: calc(var(--header-offset) + 1.5rem);
+    }
+
+    .home-stats__inner,
+    .home-clinical__grid,
+    .home-reviews__grid,
+    .home-consult__grid,
+    .home-pillars__grid,
+    .home-ba__track,
+    .home-social__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .home-journey__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-clinical__tabs,
+    .home-ba__tabs {
+      justify-content: flex-start;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 0.35rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .home-clinical__tab {
+      flex: 0 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-stats__inner,
+    .home-clinical__grid,
+    .home-reviews__grid,
+    .home-consult__row,
+    .home-pillars__grid,
+    .home-ba__track,
+    .home-social__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero {
+      min-height: 32rem;
+    }
+
+    .home-hero h1 {
+      font-size: 2.15rem;
+    }
+
+    .home-hero__cta,
+    .home-mid-cta__btn,
+    .home-edu__btn {
+      min-width: 0;
+      width: 100%;
+      padding-inline: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .home-consult,
+    .home-social,
+    .home-pillars {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+</style>

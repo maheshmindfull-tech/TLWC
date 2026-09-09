@@ -1,0 +1,419 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const philosophy = [
+  {
+    title: "LUXURY",
+    body: "A premium experience from consultation to completion.",
+    icon: "/images/about/icon-diamond.svg",
+  },
+  {
+    title: "PERSONALIZATION",
+    body: "Beauty experiences tailored to every individual.",
+    icon: "/images/about/icon-fingerprint.svg",
+  },
+  {
+    title: "EXPERTISE",
+    body: "Internationally trained professionals and specialists.",
+    icon: "/images/about/icon-sparkles.svg",
+  },
+  {
+    title: "QUALITY",
+    body: "Premium products and advanced techniques.",
+    icon: "/images/about/icon-award.svg",
+  },
+];
+
+const difference = [
+  {
+    title: "Luxury Redefined",
+    body: "A premium salon experience designed for elegance and sophistication.",
+    icon: "/images/about/icon-luxury.png",
+    w: 73,
+    h: 162,
+  },
+  {
+    title: "Expert Stylists",
+    body: "Our team of Internationally trained professionals ensures you get the best.",
+    icon: "/images/about/icon-stylists.png",
+    w: 140,
+    h: 135,
+  },
+  {
+    title: "High-End Products",
+    body: "We use only top-tier, globally recognized brands for hair and skincare.",
+    icon: "/images/about/icon-products.png",
+    w: 251,
+    h: 53,
+  },
+  {
+    title: "Customized Solutions",
+    body: "Every client is unique, and so is our approach to beauty and wellness.",
+    icon: "/images/about/icon-custom.png",
+    w: 105,
+    h: 119,
+  },
+];
+---
+
+<BaseLayout title={`About | ${site.shortName}`}>
+  <section class="about-hero">
+    <img
+      src="/images/about/hero-interior.png"
+      alt=""
+      width="1344"
+      height="768"
+    />
+    <div class="about-hero__content">
+      <h1>WHERE LUXURY<br />MEETS EXPERTISE</h1>
+      <p>
+        TLWC is a globally recognized luxury salon and self-care destination
+        dedicated to redefining beauty and wellness experiences. With a strong
+        presence worldwide, we bring refined beauty, expert artistry, and
+        premium salon services to Canada.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-rituals">
+    <h2>{site.name}</h2>
+    <div class="about-rituals__grid">
+      <img src="/images/about/portrait-1.png" alt="" width="430" height="468" />
+      <img src="/images/about/portrait-2.png" alt="" width="430" height="468" />
+      <img src="/images/about/portrait-3.png" alt="" width="430" height="468" />
+    </div>
+  </section>
+
+  <section class="about-story">
+    <img src="/images/about/story-skin.png" alt="" width="1536" height="672" />
+    <div class="about-story__content">
+      <p class="about-story__kicker">THE TLWC STORY</p>
+      <h2>Globally inspired.<br />Personally yours.</h2>
+      <hr />
+      <p class="about-story__body">
+        TLWC is a globally inspired luxury salon and MedSpa bringing elevated
+        beauty services to Canada. Our expert professionals pair modern
+        techniques with premium products and thoughtful care — creating results
+        that feel polished, natural, and entirely your own.
+      </p>
+      <blockquote>“Beauty should feel personal.”</blockquote>
+    </div>
+  </section>
+
+  <section class="about-philosophy">
+    <p class="about-philosophy__kicker">OUR PHILOSOPHY</p>
+    <h2>Beauty, considered.</h2>
+    <div class="about-philosophy__grid">
+      {
+        philosophy.map((item) => (
+          <article>
+            <img src={item.icon} alt="" width="30" height="30" />
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="about-diff">
+    <h2>THE TLWC DIFFERENCE</h2>
+    <div class="about-diff__grid">
+      {
+        difference.map((item) => (
+          <article>
+            <img src={item.icon} alt="" width={item.w} height={item.h} />
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <h2>Experience the TLWC Difference</h2>
+    <p>
+      Whether you're looking for a complete transformation, a relaxing
+      self-care session, or expert advice on your beauty needs, TLWC is your
+      ultimate destination. Step into a world of elegance and let us redefine
+      your beauty experience.
+    </p>
+    <a class="btn btn--gold about-cta__btn" href="/book">BOOK NOW</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    position: relative;
+    min-height: 36rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1a1410;
+  }
+
+  .about-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% center;
+  }
+
+  .about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 8, 6, 0.42);
+    pointer-events: none;
+  }
+
+  .about-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 48rem;
+    padding: clamp(6rem, 12vw, 11rem) var(--gutter) 5rem;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    color: var(--color-white);
+    line-height: 1.05;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-hero p {
+    max-width: 42rem;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.65;
+  }
+
+  .about-rituals {
+    padding: 3.5rem var(--gutter) 4rem;
+    text-align: left;
+  }
+
+  .about-rituals h2 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0 0 2rem;
+  }
+
+  .about-rituals__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    max-width: var(--content);
+  }
+
+  .about-rituals__grid img {
+    width: 100%;
+    height: 18.5rem;
+    object-fit: cover;
+    border-radius: 1.15rem;
+  }
+
+  .about-story {
+    position: relative;
+    min-height: 26rem;
+    overflow: hidden;
+    background: #3a2418;
+    color: var(--color-white);
+  }
+
+  .about-story > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .about-story::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 14, 8, 0.55);
+    pointer-events: none;
+  }
+
+  .about-story__content {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+    padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter);
+  }
+
+  .about-story__kicker {
+    margin: 0 0 0.85rem;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .about-story h2 {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    color: var(--color-white);
+    line-height: 1.15;
+    margin: 0 0 1.15rem;
+  }
+
+  .about-story hr {
+    width: 12rem;
+    margin: 0 0 1.35rem;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.85);
+  }
+
+  .about-story__body {
+    color: var(--color-gold-soft);
+    line-height: 1.7;
+    margin: 0 0 1.35rem;
+  }
+
+  .about-story blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--color-white);
+  }
+
+  .about-philosophy {
+    padding: var(--section-pad-y) var(--gutter);
+    background: var(--color-white);
+  }
+
+  .about-philosophy__kicker {
+    margin: 0 0 0.65rem;
+    color: var(--color-gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .about-philosophy h2 {
+    font-size: clamp(2.1rem, 4vw, 3.35rem);
+    margin: 0 0 2.5rem;
+  }
+
+  .about-philosophy__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: var(--content);
+  }
+
+  .about-philosophy img {
+    width: 1.875rem;
+    height: 1.875rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .about-philosophy h3 {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.65rem;
+  }
+
+  .about-philosophy p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .about-diff {
+    text-align: center;
+    background: #777052;
+    color: var(--color-white);
+    padding: var(--section-pad-y) var(--gutter);
+  }
+
+  .about-diff h2 {
+    color: var(--color-white);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    margin: 0 0 2rem;
+  }
+
+  .about-diff__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: var(--content);
+    margin-inline: auto;
+  }
+
+  .about-diff__grid img {
+    max-width: 7rem;
+    height: 5.5rem;
+    object-fit: contain;
+    margin: 0 auto 1rem;
+  }
+
+  .about-diff__grid h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin: 0 0 0.55rem;
+    color: var(--color-white);
+  }
+
+  .about-diff__grid p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+  }
+
+  .about-cta {
+    text-align: center;
+    padding: var(--section-pad-y) var(--gutter);
+    background: var(--color-white);
+  }
+
+  .about-cta h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    margin: 0 0 1.15rem;
+  }
+
+  .about-cta p {
+    max-width: 48rem;
+    margin: 0 auto 1.75rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  .about-cta__btn {
+    min-width: 17.125rem;
+    min-height: 4.125rem;
+    border-radius: 50px;
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-soft);
+    color: var(--color-white);
+  }
+
+  @media (max-width: 1024px) {
+    .about-rituals__grid,
+    .about-philosophy__grid,
+    .about-diff__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-hero {
+      min-height: 28rem;
+    }
+
+    .about-rituals__grid,
+    .about-philosophy__grid,
+    .about-diff__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-rituals__grid img {
+      height: 16rem;
+    }
+  }
+</style>

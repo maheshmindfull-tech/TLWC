@@ -1,0 +1,339 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, membershipTiers } from "../data/site";
+
+const cards = [
+  { src: "/images/membership/silver.png", alt: "Silver membership card" },
+  { src: "/images/membership/gold.png", alt: "Gold membership card" },
+  { src: "/images/membership/platinum.png", alt: "Platinum membership card" },
+  { src: "/images/membership/black.png", alt: "Black membership card" },
+];
+---
+
+<BaseLayout title={`Membership | ${site.shortName}`}>
+  <section class="mem-hero">
+    <img src="/images/membership/hero.png" alt="" width="1983" height="976" />
+    <div class="mem-hero__content">
+      <p class="mem-hero__eyebrow">The Ultimate Privileges</p>
+      <h1>Apply for Your Loyalty Card Today</h1>
+      <p>
+        Unlock exclusive beauty benefits, priority booking, and curated luxury
+        rewards tailored entirely to your personal rejuvenation journey.
+      </p>
+    </div>
+    <div class="mem-hero__cards">
+      {
+        cards.map((card) => (
+          <img
+            src={card.src}
+            alt={card.alt}
+            width="257"
+            height="386"
+            loading="eager"
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mem-form-band">
+    <h2>Select Membership</h2>
+    <p class="mem-form-band__hint">
+      Select your membership type and submit the form. Our team will get in
+      touch with you shortly to configure your credentials.
+    </p>
+
+    <form class="mem-form" method="POST" action="/api/membership">
+      <div class="mem-form__row">
+        <label>
+          First Name
+          <input
+            type="text"
+            name="firstName"
+            required
+            autocomplete="given-name"
+            placeholder="Enter your first name"
+          />
+        </label>
+        <label>
+          Last Name
+          <input
+            type="text"
+            name="lastName"
+            required
+            autocomplete="family-name"
+            placeholder="Enter your last name"
+          />
+        </label>
+      </div>
+      <label>
+        Email Address
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+        />
+      </label>
+
+      <fieldset>
+        <legend>Tier Selection</legend>
+        <div class="mem-form__tiers">
+          {
+            membershipTiers.map((tier, i) => (
+              <label class="mem-form__tier">
+                <input
+                  type="radio"
+                  name="tier"
+                  value={tier}
+                  required
+                  checked={i === 1}
+                />
+                <span>{tier}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <p class="form-status" data-form-status hidden></p>
+      <button class="btn btn--dark" type="submit">
+        Submit Membership Request
+      </button>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector(".mem-form");
+  const status = document.querySelector("[data-form-status]");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error("failed");
+      status.textContent = "Thank you. Our team will get in touch shortly.";
+      form.reset();
+    } catch {
+      status.textContent =
+        "We could not send your request right now. Please email info@tlwccanada.ca or call us.";
+    }
+  });
+</script>
+
+<style>
+  .mem-hero {
+    position: relative;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1c1b19;
+    padding-bottom: 8rem;
+  }
+
+  .mem-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mem-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+  }
+
+  .mem-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter) 2rem;
+    text-align: center;
+  }
+
+  .mem-hero__eyebrow {
+    margin: 0 0 1rem;
+    color: var(--color-gold-soft);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .mem-hero__eyebrow::before,
+  .mem-hero__eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 3.75rem;
+    height: 1px;
+    background: var(--color-gold-soft);
+    vertical-align: middle;
+    margin: 0 0.75rem;
+  }
+
+  .mem-hero h1 {
+    color: var(--color-white);
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    line-height: 1.15;
+    margin: 0 0 1.1rem;
+  }
+
+  .mem-hero__content > p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .mem-hero__cards {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 16.1rem));
+    justify-content: center;
+    gap: 2.4rem;
+    padding: 1.5rem var(--gutter) 0;
+    margin-bottom: -10rem;
+  }
+
+  .mem-hero__cards img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+  }
+
+  .mem-form-band {
+    background: #f4f0e8;
+    padding: 12rem var(--gutter) 5rem;
+    text-align: center;
+  }
+
+  .mem-form-band h2 {
+    font-size: clamp(2rem, 3.5vw, 3.7rem);
+    color: #1a1a1a;
+    margin: 0 0 0.85rem;
+  }
+
+  .mem-form-band__hint {
+    max-width: 40rem;
+    margin: 0 auto 2.5rem;
+    color: #6e6a64;
+  }
+
+  .mem-form {
+    text-align: left;
+    max-width: 75rem;
+    margin: 0 auto;
+  }
+
+  .mem-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .mem-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #1c1b19;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .mem-form input[type="text"],
+  .mem-form input[type="email"] {
+    background: var(--color-white);
+    border: 1px solid #e6dec0;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.15rem;
+    border-radius: 0.35rem;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.75rem;
+  }
+
+  fieldset legend {
+    color: #1c1b19;
+    margin-bottom: 0.85rem;
+    font-weight: 500;
+  }
+
+  .mem-form__tiers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mem-form__tier {
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem !important;
+    margin: 0 !important;
+    min-height: 3.3rem;
+    border: 1px solid #e6dec0;
+    border-radius: 0.35rem;
+    background: var(--color-white);
+    padding: 0.65rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .mem-form__tier:has(input:checked) {
+    border-color: var(--color-gold);
+  }
+
+  .mem-form__tier input {
+    accent-color: var(--color-gold);
+  }
+
+  .mem-form .btn {
+    width: 100%;
+    min-height: 3.75rem;
+    border-radius: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 1100px) {
+    .mem-hero__cards,
+    .mem-form__tiers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mem-hero__cards {
+      margin-bottom: 0;
+    }
+
+    .mem-form-band {
+      padding-top: 4rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mem-hero__cards,
+    .mem-form__row,
+    .mem-form__tiers {
+      grid-template-columns: 1fr;
+    }
+
+    .mem-hero__eyebrow::before,
+    .mem-hero__eyebrow::after {
+      display: none;
+    }
+  }
+</style>

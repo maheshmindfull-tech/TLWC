@@ -1,0 +1,1957 @@
+---
+import OffersLayout from "../layouts/OffersLayout.astro";
+import { site } from "../data/site";
+import {
+  laserPackages,
+  trustItems,
+  comparison,
+  reviews,
+  packageBenefits,
+  faqs,
+} from "../data/laser-landing";
+
+const heroImage = "/images/offers/hero.jpg";
+const packageImage = "/images/offers/package.jpg";
+const proofImages = [
+  {
+    src: "/images/offers/before-after-underarm.jpg",
+    alt: "Before and after laser hair removal on underarm — noticeable hair reduction after treatment",
+    width: 572,
+    height: 381,
+  },
+  {
+    src: "/images/offers/before-after-legs.jpg",
+    alt: "Before and after laser hair removal on legs — smooth skin after treatment",
+    width: 475,
+    height: 380,
+  },
+  {
+    src: "/images/offers/before-after-back.jpg",
+    alt: "Before and after laser hair removal on back — smooth skin after treatment",
+    width: 503,
+    height: 381,
+  },
+] as const;
+
+---
+
+<OffersLayout>
+  <section class="lp-hero">
+    <img
+      class="lp-hero__bg"
+      src={heroImage}
+      alt=""
+      width="1920"
+      height="1080"
+      loading="eager"
+      decoding="async"
+      aria-hidden="true"
+    />
+    <div class="lp-hero__inner">
+      <header class="lp-header">
+        <a href="/" class="lp-header__logo" aria-label={`${site.shortName} home`}>
+          <img src="/images/logo.png" alt={site.name} width="1024" height="571" />
+        </a>
+        <button
+          type="button"
+          class="lp-header__book lp-cta"
+          data-cta
+          data-package-id="single-session"
+          data-package-label="Full Body Laser — $150/session"
+        >
+          Book now
+        </button>
+      </header>
+
+      <div class="lp-hero__copy">
+        <p class="lp-badge">Limited time offer</p>
+        <h1>
+          <span class="lp-hero__line">Stop shaving.</span><br />
+          <span class="lp-hero__accent">Start laser.</span>
+        </h1>
+        <p class="lp-hero__sub">Full-Body Laser Hair Removal</p>
+        <p class="lp-hero__tagline">
+          Smooth skin without the endless shaving routine.
+        </p>
+
+        <div class="lp-price-card" aria-label="Offer pricing">
+          <div class="lp-price-card__old">
+            <span>Regular price</span>
+            <strong class="lp-price-card__strike">$250</strong>
+          </div>
+          <div class="lp-price-card__divider" aria-hidden="true"></div>
+          <div class="lp-price-card__new">
+            <span>Regular price</span>
+            <strong>$150</strong>
+            <small>/ session</small>
+          </div>
+        </div>
+
+        <ul class="lp-hero__checks">
+          <li>Full-body treatment</li>
+          <li>Suitable for most skin types</li>
+          <li>Free consultation sessions</li>
+        </ul>
+
+        <button
+          type="button"
+          class="lp-btn lp-btn--red lp-cta"
+          data-cta
+          data-package-id="single-session"
+          data-package-label="Full Body Laser — $150/session"
+        >
+          Claim my $150 offer
+          <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-trust" aria-label="Why TLWC">
+    <div class="lp-shell lp-trust__grid">
+      {
+        trustItems.map((item) => (
+          <div class="lp-trust__item">
+            <img
+              class="lp-trust__icon"
+              src={item.icon}
+              alt=""
+              width="146"
+              height="146"
+              loading="lazy"
+            />
+            <div>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="lp-proof lp-band">
+    <div class="lp-shell">
+      <h2 class="lp-heading lp-heading--left">
+        Real clients.<br />
+        <span class="lp-heading__gold">Real results.</span>
+      </h2>
+
+      <div class="lp-proof__gallery">
+        {
+          proofImages.map((image) => (
+            <figure class="lp-proof__item">
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+              />
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="lp-reviews">
+        {
+          reviews.map((review) => (
+            <blockquote class="lp-review">
+              <div class="lp-stars" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map(() => (
+                  <img src="/images/offers/icons/star.png" alt="" width="33" height="33" />
+                ))}
+              </div>
+              <p>
+                {review.quote}
+                <br />
+                <cite>— {review.name}</cite>
+              </p>
+            </blockquote>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-compare lp-band">
+    <div class="lp-shell">
+      <h2 class="lp-heading lp-heading--left">
+        {comparison.headline}
+        <span class="lp-heading__gold lp-heading__sub">{comparison.subhead}</span>
+      </h2>
+
+      <div class="lp-compare__box">
+        <div class="lp-compare__col">
+          <h3>Shaving / waxing</h3>
+          <ul>
+            {
+              comparison.shaving.map((item) => (
+                <li>
+                  <img src="/images/offers/icons/x.png" alt="" width="51" height="51" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="lp-compare__col">
+          <h3>Laser</h3>
+          <ul>
+            {
+              comparison.laser.map((item) => (
+                <li>
+                  <img src="/images/offers/icons/check.png" alt="" width="51" height="51" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-package">
+    <div class="lp-package__frame">
+      <img
+        class="lp-package__bg"
+        src={packageImage}
+        alt="Client with smooth skin after full-body laser hair removal"
+        width="1920"
+        height="820"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="lp-package__copy">
+        <h2 class="lp-heading lp-heading--left">
+          Still shaving?
+          <span class="lp-heading__gold lp-heading__sub">8 full-body sessions</span>
+        </h2>
+
+        <div class="lp-price-card lp-price-card--package" aria-label="8-session package pricing">
+          <div class="lp-price-card__old">
+            <span>8 sessions</span>
+            <strong>$999</strong>
+            <small>Total</small>
+          </div>
+          <div class="lp-price-card__divider" aria-hidden="true"></div>
+          <div class="lp-price-card__new">
+            <span>Approx.</span>
+            <strong>$125</strong>
+            <small>Per session</small>
+          </div>
+        </div>
+
+        <div class="lp-package__benefits">
+          {
+            packageBenefits.map((benefit) => (
+              <div class="lp-package__benefit">
+                <img src={benefit.icon} alt="" width="111" height="111" loading="lazy" />
+                <p set:html={benefit.text.replace("\n", "<br />")} />
+              </div>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="lp-btn lp-btn--gold lp-cta"
+          data-cta
+          data-package-id="eight-sessions"
+          data-package-label="8 Full Body Sessions — $999 total"
+        >
+          Claim 8-session package
+          <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-faq lp-band" id="faq">
+    <div class="lp-shell">
+      <h2 class="lp-heading lp-heading--left">Questions before you book?</h2>
+      <div class="lp-faq__list">
+        {
+          faqs.map((faq) => (
+            <details class="lp-faq__item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-form-section lp-band" id="lead-form">
+    <div class="lp-form-card">
+      <h2 data-form-heading>Claim your $150 laser offer</h2>
+      <p class="lp-form-intro">Fill out the form below to book your free consultation.</p>
+      <form class="lp-form" method="POST" action="/api/offers" data-lead-form>
+        <input type="hidden" name="packageId" data-package-id-input value="single-session" />
+        <input
+          type="hidden"
+          name="packageLabel"
+          data-package-label-input
+          value={laserPackages[0].label}
+        />
+        <div data-attribution-fields hidden></div>
+        <label class="lp-field">
+          <span class="lp-field__icon" aria-hidden="true">
+            <img src="/images/offers/icons/user.svg" alt="" width="74" height="75" />
+          </span>
+          <span class="visually-hidden">First Name</span>
+          <input
+            type="text"
+            name="firstName"
+            required
+            autocomplete="given-name"
+            placeholder="First Name"
+          />
+          <span class="field-error" data-error-for="firstName" hidden></span>
+        </label>
+        <label class="lp-field">
+          <span class="lp-field__icon" aria-hidden="true">
+            <img src="/images/offers/icons/phone.svg" alt="" width="78" height="79" />
+          </span>
+          <span class="visually-hidden">Phone Number</span>
+          <input
+            type="tel"
+            name="phone"
+            required
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="Phone Number"
+          />
+          <span class="field-error" data-error-for="phone" hidden></span>
+        </label>
+        <p class="form-status" data-form-status hidden></p>
+        <button type="submit" class="lp-btn lp-btn--red lp-btn--full">
+          Claim my offer
+          <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="lp-micro">
+          <img class="lp-lock-icon" src="/images/offers/icons/lock.svg" alt="" width="40" height="40" />
+          Free consultation • No payment required to submit
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <section class="lp-final-cta">
+    <div class="lp-shell lp-final-cta__inner">
+      <div class="lp-final-cta__copy">
+        <img
+          class="lp-final-cta__icon"
+          src="/images/offers/icons/calendar.png"
+          alt=""
+          width="131"
+          height="131"
+        />
+        <p>
+          <strong>Ready to ditch the razor?</strong>
+          <span>Full-body laser hair removal — $150 / session</span>
+        </p>
+      </div>
+      <button
+        type="button"
+        class="lp-btn lp-btn--outline lp-cta"
+        data-cta
+        data-package-id="single-session"
+        data-package-label="Full Body Laser — $150/session"
+      >
+        Book my free consultation
+        <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div class="lp-shell lp-footer__grid">
+      <div class="lp-footer__brand">
+        <div class="lp-footer__brand-lockup">
+          <img src="/images/logo.png" alt="" width="1024" height="571" />
+          <p>{site.tagline}</p>
+        </div>
+      </div>
+      <div class="lp-footer__meta">
+        <div class="lp-footer__social">
+          <a href={site.facebookUrl} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <img src="/images/offers/icons/facebook.svg" alt="" width="24" height="24" />
+          </a>
+          <a href={site.instagramUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <img src="/images/offers/icons/instagram.svg" alt="" width="24" height="24" />
+          </a>
+        </div>
+        <div class="lp-footer__contact">
+          <p class="lp-footer__name">{site.name}</p>
+          <p>
+            {site.address}<br />
+            Contact : <a href={`tel:${site.phone}`}>{site.phone}</a><br />
+            Email : <a href={`mailto:${site.email}`}>{site.email}</a><br />
+            Web: <a href={site.url}>{site.web}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="lp-footer__copy">
+      Copyright © {new Date().getFullYear()} TLWC. All Rights Reserved.
+    </p>
+  </footer>
+
+  <dialog class="lp-modal" data-lead-modal aria-labelledby="lp-modal-title">
+    <div class="lp-modal__panel">
+      <button type="button" class="lp-modal__close" data-modal-close aria-label="Close">
+        ×
+      </button>
+      <h2 id="lp-modal-title" data-modal-heading>{laserPackages[0].formHeading}</h2>
+      <p class="lp-form-intro">Fill out the form and our team will get in touch shortly.</p>
+      <form class="lp-form" method="POST" action="/api/offers" data-lead-form-modal>
+        <input type="hidden" name="packageId" data-package-id-input-modal value="single-session" />
+        <input
+          type="hidden"
+          name="packageLabel"
+          data-package-label-input-modal
+          value={laserPackages[0].label}
+        />
+        <div data-attribution-fields hidden></div>
+        <label>
+          First Name
+          <input
+            type="text"
+            name="firstName"
+            required
+            autocomplete="given-name"
+            placeholder="First Name"
+          />
+          <span class="field-error" data-error-for-modal="firstName" hidden></span>
+        </label>
+        <label>
+          Phone Number
+          <input
+            type="tel"
+            name="phone"
+            required
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="Phone Number"
+          />
+          <span class="field-error" data-error-for-modal="phone" hidden></span>
+        </label>
+        <p class="form-status" data-form-status-modal hidden></p>
+        <button type="submit" class="lp-btn lp-btn--red lp-btn--full">
+          Claim my offer
+          <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="lp-sticky" data-sticky-cta hidden>
+    <button
+      type="button"
+      class="lp-btn lp-btn--red lp-btn--full lp-cta"
+      data-cta
+      data-package-id="single-session"
+      data-package-label="Full Body Laser — $150/session"
+    >
+      Claim my $150 offer
+      <svg class="lp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</OffersLayout>
+
+<script>
+  const POPUP_DELAY_MS = 15000;
+  const modal = document.querySelector("[data-lead-modal]");
+  const pageForm = document.querySelector("[data-lead-form]");
+  const modalForm = document.querySelector("[data-lead-form-modal]");
+  const sticky = document.querySelector("[data-sticky-cta]");
+
+  const messages = {
+    packageId: "Please select an offer.",
+    firstName: "Please enter your first name.",
+    phone: "Please enter your phone number.",
+    phoneInvalid: "Please enter a valid phone number.",
+  };
+
+  const ATTR_KEYS = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "fbclid",
+    "gclid",
+  ];
+  const ATTR_STORAGE_KEY = "lp-attribution";
+
+  function readAttribution() {
+    const fromUrl = {};
+    const params = new URLSearchParams(window.location.search);
+    ATTR_KEYS.forEach((key) => {
+      const value = params.get(key)?.trim();
+      if (value) fromUrl[key] = value;
+    });
+
+    let stored = {};
+    try {
+      stored = JSON.parse(sessionStorage.getItem(ATTR_STORAGE_KEY) || "{}");
+    } catch {
+      stored = {};
+    }
+
+    const merged = { ...stored, ...fromUrl };
+    try {
+      sessionStorage.setItem(ATTR_STORAGE_KEY, JSON.stringify(merged));
+    } catch {
+      // ignore storage failures
+    }
+    return merged;
+  }
+
+  function applyAttributionToForms(attribution) {
+    document.querySelectorAll("[data-attribution-fields]").forEach((container) => {
+      if (!(container instanceof HTMLElement)) return;
+      container.replaceChildren();
+      Object.entries(attribution).forEach(([key, value]) => {
+        if (!value) return;
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = String(value);
+        container.appendChild(input);
+      });
+    });
+  }
+
+  const attribution = readAttribution();
+  applyAttributionToForms(attribution);
+
+  function track(eventName) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, {
+        event_category: "offers_landing",
+        send_to: "G-Z49231CZNT",
+      });
+    }
+    if (typeof window.fbq !== "function") return;
+    if (eventName === "Lead") window.fbq("track", "Lead");
+    else window.fbq("trackCustom", eventName);
+  }
+
+  function setFieldError(form, name, message, modalMode) {
+    const attr = modalMode ? "data-error-for-modal" : "data-error-for";
+    const error = form.querySelector(`[${attr}="${name}"]`);
+    const field = form.elements.namedItem(name);
+    if (error instanceof HTMLElement) {
+      error.hidden = !message;
+      error.textContent = message || "";
+    }
+    if (field instanceof HTMLElement) {
+      field.classList.toggle("is-invalid", Boolean(message));
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+  }
+
+  function clearFieldErrors(form, modalMode) {
+    const attr = modalMode ? "data-error-for-modal" : "data-error-for";
+    form.querySelectorAll(`[${attr}]`).forEach((el) => {
+      if (el instanceof HTMLElement) {
+        el.hidden = true;
+        el.textContent = "";
+      }
+    });
+    form.querySelectorAll(".is-invalid").forEach((el) => {
+      el.classList.remove("is-invalid");
+      el.setAttribute("aria-invalid", "false");
+    });
+  }
+
+  function validateForm(form, modalMode) {
+    clearFieldErrors(form, modalMode);
+    const data = new FormData(form);
+    const packageId = String(data.get("packageId") ?? "").trim();
+    const firstName = String(data.get("firstName") ?? "").trim();
+    const phoneRaw = String(data.get("phone") ?? "").trim();
+
+    let valid = true;
+    let firstInvalid = null;
+
+    function fail(name, message) {
+      const field = form.elements.namedItem(name);
+      setFieldError(form, name, message, modalMode);
+      if (!firstInvalid && field instanceof HTMLElement) firstInvalid = field;
+      valid = false;
+    }
+
+    if (!packageId) fail("packageId", messages.packageId);
+    if (!firstName) fail("firstName", messages.firstName);
+    if (!phoneRaw) fail("phone", messages.phone);
+    else if (phoneRaw.replace(/\D/g, "").length < 10)
+      fail("phone", messages.phoneInvalid);
+
+    firstInvalid?.focus();
+    return valid;
+  }
+
+  const packageMeta = {
+    "single-session": {
+      label: "Full Body Laser — $150/session",
+      formHeading: "Claim your $150 laser offer",
+    },
+    "eight-sessions": {
+      label: "8 Full Body Sessions — $999 total",
+      formHeading: "Claim your 8-session package",
+    },
+  };
+
+  function setPackage(packageId) {
+    const meta = packageMeta[packageId] ?? packageMeta["single-session"];
+
+    document.querySelectorAll("[data-package-id-input]").forEach((el) => {
+      if (el instanceof HTMLInputElement) el.value = packageId;
+    });
+    document.querySelectorAll("[data-package-id-input-modal]").forEach((el) => {
+      if (el instanceof HTMLInputElement) el.value = packageId;
+    });
+    document.querySelectorAll("[data-package-label-input]").forEach((el) => {
+      if (el instanceof HTMLInputElement) el.value = meta.label;
+    });
+    document.querySelectorAll("[data-package-label-input-modal]").forEach((el) => {
+      if (el instanceof HTMLInputElement) el.value = meta.label;
+    });
+
+    const formHeading = document.querySelector("[data-form-heading]");
+    const modalHeading = document.querySelector("[data-modal-heading]");
+    if (formHeading instanceof HTMLElement)
+      formHeading.textContent = meta.formHeading;
+    if (modalHeading instanceof HTMLElement)
+      modalHeading.textContent = meta.formHeading;
+  }
+
+  function openFormTarget(packageId) {
+    setPackage(packageId);
+    document.getElementById("lead-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.querySelectorAll("[data-cta]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      track("CTA Click");
+      const packageId = btn.getAttribute("data-package-id") ?? "single-session";
+      openFormTarget(packageId);
+    });
+  });
+
+  document.querySelector("[data-modal-close]")?.addEventListener("click", () => {
+    if (modal instanceof HTMLDialogElement) modal.close();
+  });
+
+  modal?.addEventListener("click", (e) => {
+    if (modal instanceof HTMLDialogElement && e.target === modal) modal.close();
+  });
+
+  let formStarted = false;
+  function onFormStart() {
+    if (!formStarted) {
+      formStarted = true;
+      track("Form Start");
+    }
+  }
+
+  [pageForm, modalForm].forEach((form) => {
+    form?.addEventListener("focusin", onFormStart, { once: true });
+    form?.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t instanceof HTMLInputElement && t.name) {
+        const modalMode = form === modalForm;
+        setFieldError(form, t.name, "", modalMode);
+      }
+    });
+    form?.addEventListener("change", (e) => {
+      const t = e.target;
+      if (t instanceof HTMLInputElement && t.name) {
+        const modalMode = form === modalForm;
+        setFieldError(form, t.name, "", modalMode);
+      }
+    });
+  });
+
+  async function handleSubmit(form, statusEl, modalMode) {
+    if (!validateForm(form, modalMode)) {
+      if (statusEl instanceof HTMLElement) {
+        statusEl.hidden = true;
+        statusEl.textContent = "";
+      }
+      return;
+    }
+
+    const packageIdInput = form.querySelector(
+      "[data-package-id-input], [data-package-id-input-modal]",
+    );
+    const savedPackageId =
+      packageIdInput instanceof HTMLInputElement
+        ? packageIdInput.value
+        : "single-session";
+
+    if (statusEl instanceof HTMLElement) {
+      statusEl.hidden = false;
+      statusEl.textContent = "Sending…";
+    }
+
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      if (!res.ok) throw new Error("failed");
+      track("Lead");
+      sessionStorage.setItem("lp-lead-submitted", "1");
+      if (statusEl instanceof HTMLElement) {
+        statusEl.textContent = "Thank you. Our team will get in touch shortly.";
+      }
+      form.reset();
+      clearFieldErrors(form, modalMode);
+      setPackage(savedPackageId);
+      applyAttributionToForms(attribution);
+    } catch {
+      if (statusEl instanceof HTMLElement) {
+        statusEl.textContent =
+          "We could not send your request right now. Please email info@tlwccanada.ca or call us.";
+      }
+    }
+  }
+
+  pageForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleSubmit(
+      pageForm,
+      document.querySelector("[data-form-status]"),
+      false,
+    );
+  });
+
+  modalForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleSubmit(
+      modalForm,
+      document.querySelector("[data-form-status-modal]"),
+      true,
+    );
+  });
+
+  if (!sessionStorage.getItem("lp-lead-submitted") && !sessionStorage.getItem("lp-popup-shown")) {
+    window.setTimeout(() => {
+      if (sessionStorage.getItem("lp-lead-submitted")) return;
+      if (modal instanceof HTMLDialogElement && !modal.open) {
+        setPackage("single-session");
+        modal.showModal();
+        sessionStorage.setItem("lp-popup-shown", "1");
+      }
+    }, POPUP_DELAY_MS);
+  }
+
+  const formSection = document.getElementById("lead-form");
+  if (sticky && formSection) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (sticky instanceof HTMLElement) {
+          sticky.hidden = entry.isIntersecting;
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(formSection);
+  }
+
+  function scrollToHash() {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  window.addEventListener("load", scrollToHash);
+  window.addEventListener("hashchange", scrollToHash);
+</script>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .lp-shell {
+    width: 100%;
+    max-width: 105rem;
+    margin: 0 auto;
+    padding-inline: var(--lp-gutter);
+  }
+
+  .lp-band {
+    padding: clamp(2.75rem, 6vw, 4.5rem) 0;
+  }
+
+  .lp-arrow {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .lp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 4.1rem;
+    padding: 0.85rem 1.75rem;
+    border: 0;
+    border-radius: 0.45rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .lp-btn--red {
+    background: var(--lp-red);
+    color: var(--color-white);
+  }
+
+  .lp-btn--red:hover {
+    background: var(--lp-red-dark);
+  }
+
+  .lp-btn--gold {
+    background: var(--lp-gold);
+    color: var(--color-white);
+  }
+
+  .lp-btn--gold:hover {
+    background: #7a5d2a;
+  }
+
+  .lp-btn--outline {
+    background: transparent;
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
+  }
+
+  .lp-btn--outline:hover {
+    background: var(--color-white);
+    color: var(--lp-red-dark);
+  }
+
+  .lp-btn--full {
+    width: 100%;
+  }
+
+  .lp-btn:focus-visible {
+    outline: 2px solid var(--lp-gold);
+    outline-offset: 3px;
+  }
+
+  .lp-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0 0 1.75rem;
+    color: var(--lp-ink);
+  }
+
+  .lp-heading--left {
+    text-align: left;
+  }
+
+  .lp-heading__gold {
+    color: var(--lp-gold);
+  }
+
+  .lp-heading__sub {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .lp-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: min(100vh, 67.5rem);
+    background: var(--lp-cream-warm);
+  }
+
+  .lp-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+  }
+
+  .lp-hero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 105rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100vh, 67.5rem);
+    width: 100%;
+  }
+
+  .lp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-shrink: 0;
+    padding: 1rem var(--lp-gutter) 0.5rem;
+  }
+
+  .lp-header__logo img {
+    width: clamp(8.5rem, 16vw, 12rem);
+    height: auto;
+    display: block;
+  }
+
+  .lp-header__book {
+    min-height: 3rem;
+    padding: 0.65rem 1.35rem;
+    border: 2px solid var(--color-white);
+    border-radius: 0.45rem;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .lp-hero__copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem var(--lp-gutter) 3.5rem;
+    max-width: min(42rem, 100%);
+    box-sizing: border-box;
+  }
+
+  .lp-badge {
+    display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
+    margin: 0 0 1rem;
+    padding: 0.45rem 1.15rem;
+    border-radius: 0.35rem;
+    background: var(--lp-gold);
+    color: var(--color-white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lp-hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 4.35rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--lp-ink);
+  }
+
+  .lp-hero__line {
+    white-space: nowrap;
+  }
+
+  .lp-hero__accent {
+    color: var(--lp-red);
+  }
+
+  .lp-hero__sub {
+    margin: 1rem 0 0.45rem;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 500;
+    color: var(--lp-ink);
+  }
+
+  .lp-hero__tagline {
+    margin: 0;
+    color: var(--lp-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lp-price-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 1.5rem 0 1.25rem;
+    padding: 1.15rem 1.35rem;
+    background: #fcf9f4;
+    border: 1px solid rgba(141, 109, 51, 0.28);
+    border-radius: 0.85rem;
+  }
+
+  .lp-price-card__old,
+  .lp-price-card__new {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.15rem;
+  }
+
+  .lp-price-card span {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lp-muted);
+  }
+
+  .lp-price-card strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--lp-ink);
+  }
+
+  .lp-price-card__strike {
+    position: relative;
+    color: var(--lp-ink);
+  }
+
+  .lp-price-card__strike::after {
+    content: "";
+    position: absolute;
+    left: -0.15em;
+    right: -0.15em;
+    top: 52%;
+    height: 3px;
+    background: var(--lp-red);
+    transform: rotate(-8deg);
+  }
+
+  .lp-price-card__new strong {
+    color: var(--lp-red);
+  }
+
+  .lp-price-card small {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lp-muted);
+  }
+
+  .lp-price-card__divider {
+    width: 1px;
+    align-self: stretch;
+    background: rgba(43, 33, 24, 0.18);
+  }
+
+  .lp-hero__checks {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem 1.35rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lp-hero__checks li {
+    position: relative;
+    padding-left: 1.65rem;
+    font-size: 0.92rem;
+    color: var(--lp-ink);
+    white-space: nowrap;
+  }
+
+  .lp-hero__checks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--lp-gold);
+    box-shadow: inset 0 0 0 0.28rem var(--lp-cream-warm);
+  }
+
+  .lp-hero__copy .lp-btn {
+    width: min(100%, 39rem);
+  }
+
+  .lp-trust {
+    background: var(--color-white);
+    border-top: 1px solid rgba(141, 109, 51, 0.22);
+    border-bottom: 1px solid rgba(141, 109, 51, 0.22);
+    padding: clamp(3.25rem, 5.5vw, 4.5rem) 0;
+  }
+
+  .lp-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .lp-trust__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.35rem 1.15rem;
+    border-right: 1px solid rgba(141, 109, 51, 0.35);
+  }
+
+  .lp-trust__item:last-child {
+    border-right: 0;
+  }
+
+  .lp-trust__icon {
+    width: clamp(4.5rem, 7vw, 6.5rem);
+    height: auto;
+    display: block;
+  }
+
+  .lp-trust__item h2 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lp-gold);
+    line-height: 1.25;
+  }
+
+  .lp-trust__item p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--lp-ink);
+  }
+
+  .lp-proof {
+    background: var(--lp-cream);
+  }
+
+  .lp-proof__gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .lp-proof__item {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lp-proof__item img {
+    display: block;
+    width: 100%;
+    height: clamp(16rem, 24vw, 24rem);
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .lp-reviews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: clamp(3.25rem, 5.5vw, 4.5rem) clamp(1.75rem, 4vw, 3rem);
+    border: 1px solid rgba(141, 109, 51, 0.45);
+    border-radius: 1.5rem;
+    background: var(--lp-cream-card);
+  }
+
+  .lp-review {
+    position: relative;
+    margin: 0;
+    padding: 0 clamp(1.25rem, 2.5vw, 2rem);
+    text-align: center;
+  }
+
+  .lp-review:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    right: 0;
+    width: 1px;
+    background: rgba(141, 109, 51, 0.4);
+  }
+
+  .lp-stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .lp-stars img {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .lp-review p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--lp-ink);
+  }
+
+  .lp-review cite {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .lp-compare {
+    background: var(--color-white);
+  }
+
+  .lp-compare__box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 4px solid rgba(141, 109, 51, 0.45);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: var(--lp-cream);
+  }
+
+  .lp-compare__col {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .lp-compare__col + .lp-compare__col {
+    border-left: 1px solid rgba(141, 109, 51, 0.35);
+  }
+
+  .lp-compare__col h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    margin: 0 auto 1.5rem;
+    padding: 0.65rem 1.5rem;
+    width: min(100%, 28rem);
+    border-radius: 999px;
+    background: var(--lp-gold);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .lp-compare__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .lp-compare__col li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 1.05rem;
+    color: var(--lp-ink);
+  }
+
+  .lp-compare__col li img {
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+  }
+
+  .lp-package {
+    background: #f3ebe3;
+  }
+
+  .lp-package__frame {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.95fr) minmax(0, 1.15fr);
+    grid-template-rows: 1fr;
+    align-items: stretch;
+    min-height: clamp(36rem, 48vw, 51.25rem);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .lp-package__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    pointer-events: none;
+  }
+
+  .lp-package__copy {
+    position: relative;
+    z-index: 1;
+    grid-column: 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    min-height: 100%;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.75rem, 5.5vw, 5rem)
+      clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .lp-package__copy .lp-heading {
+    margin: 0;
+    text-align: center;
+  }
+
+  .lp-price-card--package {
+    background: var(--color-white);
+    margin: 0;
+    width: min(100%, 32rem);
+  }
+
+  .lp-price-card--package strong {
+    color: var(--lp-red);
+  }
+
+  .lp-package__benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    margin: 0;
+    padding: 1.1rem 1.35rem;
+    border: 1px solid rgba(141, 109, 51, 0.45);
+    border-radius: 999px;
+    background: var(--color-white);
+    width: min(100%, 39rem);
+  }
+
+  .lp-package__benefit {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.65rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .lp-package__benefit img {
+    width: 3.5rem;
+    height: auto;
+  }
+
+  .lp-package__benefit p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: var(--lp-gold);
+    font-weight: 500;
+  }
+
+  .lp-package__copy .lp-btn {
+    width: min(100%, 39rem);
+  }
+
+  .lp-package__benefit {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  .lp-package__benefit img {
+    width: 3.5rem;
+    height: auto;
+  }
+
+  .lp-package__benefit p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: var(--lp-gold);
+    font-weight: 500;
+  }
+
+  .lp-package__copy .lp-btn {
+    width: min(100%, 39rem);
+  }
+
+  .lp-faq {
+    background: var(--color-white);
+  }
+
+  .lp-faq__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.35rem;
+    align-items: start;
+  }
+
+  .lp-faq__item {
+    border: 1px solid rgba(141, 109, 51, 0.4);
+    border-radius: 0.85rem;
+    padding: 0 1.15rem;
+    background: var(--color-white);
+  }
+
+  .lp-faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: 0.85rem 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    color: var(--lp-ink);
+  }
+
+  .lp-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lp-faq__item summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: url("/images/offers/icons/plus.png") center / contain no-repeat;
+  }
+
+  .lp-faq__item[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .lp-faq__item p {
+    margin: 0;
+    padding: 0 2.75rem 1.15rem 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--lp-muted);
+  }
+
+  .lp-form-section {
+    background: var(--lp-cream);
+  }
+
+  .lp-form-card {
+    width: min(46rem, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: clamp(2.75rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem);
+    background: var(--lp-cream-card);
+    border-radius: 1.5rem;
+    box-shadow: 0 22px 56px rgba(43, 33, 24, 0.14), 0 8px 20px rgba(43, 33, 24, 0.08);
+    text-align: center;
+  }
+
+  .lp-form-card h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    text-transform: uppercase;
+    line-height: 1.15;
+    color: var(--lp-ink);
+  }
+
+  .lp-form-intro {
+    margin: 0 0 1.75rem;
+    font-size: 1.05rem;
+    color: var(--lp-ink);
+  }
+
+  .lp-form {
+    text-align: left;
+  }
+
+  .lp-field {
+    position: relative;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .lp-field__icon {
+    position: absolute;
+    left: 1rem;
+    top: 1.15rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .lp-field__icon img {
+    width: 100%;
+    height: auto;
+  }
+
+  .lp-form input:not([type="checkbox"]) {
+    width: 100%;
+    min-height: 4.75rem;
+    padding: 1rem 1.15rem 1rem 4.25rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--color-white);
+    color: var(--lp-ink);
+    font-size: 1.15rem;
+    box-shadow: 0 1px 0 rgba(43, 33, 24, 0.04);
+  }
+
+  .lp-form input::placeholder {
+    color: var(--lp-gold);
+  }
+
+  .lp-form input.is-invalid {
+    outline: 2px solid #c45c5c;
+  }
+
+  .field-error {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--lp-red);
+    font-size: 0.8rem;
+  }
+
+  .form-status {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    color: var(--lp-gold);
+  }
+
+  .lp-micro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--lp-ink);
+  }
+
+  .lp-lock-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .lp-final-cta {
+    background: var(--lp-red-dark);
+    color: var(--color-white);
+    padding: 1.5rem 0;
+  }
+
+  .lp-final-cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .lp-final-cta__copy {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lp-final-cta__icon {
+    width: 4.5rem;
+    height: auto;
+  }
+
+  .lp-final-cta__copy p {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+  }
+
+  .lp-final-cta__copy strong {
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .lp-final-cta__copy span {
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.95;
+  }
+
+  .lp-footer {
+    background: var(--lp-navy);
+    color: var(--color-white);
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .lp-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .lp-footer__brand {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .lp-footer__brand-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .lp-footer__brand-lockup img {
+    width: 11rem;
+    height: auto;
+    margin-bottom: 0.65rem;
+  }
+
+  .lp-footer__brand-lockup p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .lp-footer__meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+  }
+
+  .lp-footer__social {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .lp-footer__social img {
+    width: 4.5rem;
+    height: auto;
+  }
+
+  .lp-footer__contact {
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    padding-left: 1.75rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .lp-footer__name {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .lp-footer__contact p {
+    margin: 0;
+  }
+
+  .lp-footer a {
+    color: var(--color-white);
+    text-decoration: none;
+  }
+
+  .lp-footer a:hover {
+    color: var(--lp-gold-soft);
+  }
+
+  .lp-footer__copy {
+    margin: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .lp-modal {
+    width: min(28rem, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 1.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--color-white);
+    overflow: auto;
+  }
+
+  .lp-modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  .lp-modal__panel {
+    position: relative;
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .lp-modal__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    background: transparent;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--lp-muted);
+  }
+
+  .lp-modal h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin: 0 0 0.35rem;
+    padding-right: 2rem;
+    text-transform: uppercase;
+  }
+
+  .lp-modal .lp-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .lp-modal .lp-form input:not([type="checkbox"]) {
+    min-height: 2.85rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .lp-sticky {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 0.65rem var(--lp-gutter);
+    background: var(--lp-cream);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (max-width: 1100px) {
+    .lp-trust__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .lp-trust__item:nth-child(2) {
+      border-right: 0;
+    }
+
+    .lp-trust__item:nth-child(1),
+    .lp-trust__item:nth-child(2) {
+      border-bottom: 1px solid rgba(141, 109, 51, 0.25);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .lp-package__benefits {
+      border-radius: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .lp-hero,
+    .lp-hero__inner {
+      min-height: 0;
+    }
+
+    .lp-hero {
+      min-height: min(100svh, 52rem);
+    }
+
+    .lp-hero__bg {
+      object-position: 70% top;
+    }
+
+    .lp-hero__copy {
+      padding-bottom: 2rem;
+      max-width: none;
+      justify-content: flex-end;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(249, 239, 229, 0.72) 28%,
+        rgba(249, 239, 229, 0.94) 55%,
+        var(--lp-cream-warm) 100%
+      );
+    }
+
+    .lp-package__frame {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .lp-package__bg {
+      object-position: 12% top;
+    }
+
+    .lp-package__copy {
+      grid-column: 1;
+      margin-top: min(52vw, 22rem);
+      padding-top: 2.5rem;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(243, 235, 227, 0.88) 14%,
+        #f3ebe3 36%
+      );
+    }
+
+    .lp-proof__gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-proof__item img {
+      height: auto;
+      aspect-ratio: auto;
+      max-height: none;
+    }
+
+    .lp-reviews,
+    .lp-compare__box,
+    .lp-faq__list,
+    .lp-footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-review {
+      border-right: 0;
+      border-left: 0;
+      border-top: 1px solid rgba(141, 109, 51, 0.25);
+      padding-top: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .lp-compare__col + .lp-compare__col {
+      border-right: 0;
+      border-left: 0;
+      border-top: 1px solid rgba(141, 109, 51, 0.25);
+      padding-top: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .lp-review:not(:last-child)::after {
+      display: none;
+    }
+
+    .lp-review:first-child,
+    .lp-compare__col:first-child {
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .lp-footer__meta {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .lp-footer__contact {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .lp-final-cta__inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .lp-final-cta__inner .lp-btn {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .lp-hero__checks {
+      flex-wrap: wrap;
+    }
+
+    .lp-hero__checks li {
+      white-space: normal;
+    }
+
+    .lp-trust__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-trust__item {
+      border-right: 0;
+      border-bottom: 1px solid rgba(141, 109, 51, 0.25);
+      padding: 1rem 0;
+    }
+
+    .lp-trust__item:last-child {
+      border-bottom: 0;
+    }
+
+    .lp-price-card {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-price-card__divider {
+      width: 100%;
+      height: 1px;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .lp-sticky {
+      display: none !important;
+    }
+  }
+</style>

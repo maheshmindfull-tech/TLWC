@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tlwc",
+	"compatibility_date": "2026-04-15",
+	"assets": {
+		"not_found_handling": "404-page"
+	},
+	"observability": {
+		"enabled": true
+	},
+	/* Match dashboard so deploys don't strip the custom domain */
+	"routes": [
+		{
+			"pattern": "tlwccanada.ca",
+			"custom_domain": true
+		}
+	],
+	/* Astro SESSION KV — use the namespace id from the live Worker */
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "0754c48b90984e2bba5ecdc3b2f66643"
+		}
+	],
+	"vars": {
+		"RESEND_FROM": "info@notify.tlwccanada.ca",
+		"RESEND_TO": "info@tlwccanada.ca"
+	},
+	"workers_dev": true,
+	"preview_urls": true
+}

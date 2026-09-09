@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { serviceCategories } from "../data/services";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Services | ${site.shortName}`}>
+  <section class="svc-hero">
+    <img src="/images/services/hub-hero.png" alt="" width="1672" height="941" />
+    <div class="svc-hero__content">
+      <h1>OUR SERVICES</h1>
+      <p>
+        TLWC brings together expert artistry, advanced techniques, and premium
+        products to create personalized beauty and self-care experiences. From
+        hair transformations to skin, nails, and wellness, every service is
+        designed around you.
+      </p>
+    </div>
+  </section>
+
+  <section class="svc-grid">
+    <div class="svc-grid__list">
+      {
+        serviceCategories.map((category) => (
+          <article class="svc-card">
+            <a class="svc-card__media" href={`/services/${category.slug}`}>
+              <img
+                src={category.image}
+                alt=""
+                width="378"
+                height="284"
+                loading="lazy"
+              />
+            </a>
+            <div class="svc-card__body">
+              <p class="svc-card__num">
+                {category.number} / {category.label}
+              </p>
+              <h2>{category.summary}</h2>
+              <a class="svc-card__link" href={`/services/${category.slug}`}>
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .svc-hero {
+    position: relative;
+    min-height: 36rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1c1b19;
+  }
+
+  .svc-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .svc-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+
+  .svc-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 67rem;
+    padding: clamp(7rem, 14vw, 12rem) var(--gutter) 5rem;
+  }
+
+  .svc-hero h1 {
+    font-size: clamp(2.75rem, 6vw, 6.1875rem);
+    color: #f5f5f5;
+    line-height: 0.99;
+    margin: 0 0 1.15rem;
+  }
+
+  .svc-hero p {
+    max-width: 67rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: clamp(1rem, 1.4vw, 1.3125rem);
+    line-height: 1.45;
+  }
+
+  .svc-grid {
+    background: var(--color-white);
+    padding: 4.5rem var(--gutter) 5.5rem;
+  }
+
+  .svc-grid__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem 1.5rem;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .svc-card {
+    background: var(--color-white);
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid #e6dec0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .svc-card__media {
+    display: block;
+    height: 11.1rem;
+    overflow: hidden;
+  }
+
+  .svc-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .svc-card__body {
+    padding: 0 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+
+  .svc-card__num {
+    color: #1c1b19;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0.85rem 0 0;
+  }
+
+  .svc-card h2 {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #6e6a64;
+    flex: 1;
+  }
+
+  .svc-card__link {
+    color: #c8b28a;
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 1100px) {
+    .svc-grid__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .svc-hero {
+      min-height: 22rem;
+    }
+
+    .svc-grid__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

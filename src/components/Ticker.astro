@@ -1,0 +1,76 @@
+---
+import { site } from "../data/site";
+
+const items = [...site.ticker, ...site.ticker];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {
+      items.map((text) => (
+        <span class="ticker__item">
+          {text}
+          <span class="ticker__dot" />
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    height: var(--ticker-height);
+    background: var(--color-black);
+    color: var(--color-gold-soft);
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    height: 100%;
+    animation: ticker-scroll 42s linear infinite;
+  }
+
+  .ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding-inline: 1.25rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ticker__dot {
+    width: 0.28rem;
+    height: 0.28rem;
+    border-radius: 50%;
+    background: var(--color-gold-soft);
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .ticker {
+      display: none;
+    }
+  }
+</style>

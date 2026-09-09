@@ -1,0 +1,377 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getServiceBySlug, serviceCategories } from "../../data/services";
+import { site } from "../../data/site";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return serviceCategories.map((category) => ({
+    params: { slug: category.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const category = getServiceBySlug(slug!);
+
+if (!category) {
+  throw new Error(`Unknown service slug: ${slug}`);
+}
+
+const heroImage = category.heroImage ?? category.image;
+const detailImage = category.detailImage ?? category.image;
+const eyebrow =
+  category.eyebrow ?? "Experience luxury • embrace beauty • feel radiant";
+const [heroLead, ...bodyParas] = category.intro;
+---
+
+<BaseLayout title={`${category.heading} | ${site.shortName}`}>
+  <section class="cat-hero">
+    <img src={heroImage} alt="" width="1672" height="941" />
+    <div class="cat-hero__content">
+      <h1>{category.label}</h1>
+      <p class="cat-hero__eyebrow">{eyebrow}</p>
+      {heroLead ? <p>{heroLead}</p> : null}
+    </div>
+  </section>
+
+  <section class="cat-body">
+    <div class="cat-body__grid">
+      <img src={detailImage} alt="" width="580" height="580" />
+      <div>
+        <p class="cat-kicker">{category.number} / {category.label}</p>
+        <h2>{category.heading}</h2>
+        {bodyParas.map((para) => <p class="cat-body__copy">{para}</p>)}
+      </div>
+    </div>
+
+    <div class="cat-list">
+      {
+        category.items.map((item) => (
+          <article>
+            <h3>{item.name}</h3>
+            {item.description ? <p>{item.description}</p> : null}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cat-consult" id="consult">
+    <div class="cat-consult__grid">
+      <div>
+        <p class="cat-consult__kicker">Schedule An Appointment</p>
+        <h2>Book Your Free Consultation</h2>
+        <p>
+          Reserve your individual clinical analysis today. Our experts will
+          assess your skin structure and propose a personalized aesthetic plan
+          with no obligation.
+        </p>
+        <ul>
+          <li>Private 1-on-1 space with a Doctor</li>
+          <li>Advanced structural skin scan included</li>
+          <li>Completely custom therapy roadmap</li>
+        </ul>
+      </div>
+      <form class="cat-consult__form" method="POST" action="/api/book">
+        <input type="hidden" name="service" value={category.heading} />
+        <div class="cat-consult__row">
+          <label>
+            First Name
+            <input type="text" name="firstName" required autocomplete="given-name" placeholder="Jane" />
+          </label>
+          <label>
+            Last Name
+            <input type="text" name="lastName" required autocomplete="family-name" placeholder="Doe" />
+          </label>
+        </div>
+        <label>
+          Email Address
+          <input type="email" name="email" required autocomplete="email" placeholder="jane.doe@example.com" />
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" name="phone" required autocomplete="tel" placeholder="(555) 000-0000" />
+        </label>
+        <p class="form-status" data-form-status hidden></p>
+        <button class="btn btn--dark" type="submit">Book My Consultation</button>
+        <p class="cat-consult__legal">
+          By submitting, you agree to our privacy policy. We strictly protect
+          medical confidentiality.
+        </p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector(".cat-consult__form");
+  const status = document.querySelector("[data-form-status]");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error("failed");
+      status.textContent = "Thank you. We will confirm your consultation shortly.";
+      form.reset();
+    } catch {
+      status.textContent =
+        "We could not send your request right now. Please email info@tlwccanada.ca or call us.";
+    }
+  });
+</script>
+
+<style>
+  .cat-hero {
+    position: relative;
+    min-height: 36rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1c1b19;
+  }
+
+  .cat-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cat-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+
+  .cat-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 50rem;
+    padding: clamp(7rem, 14vw, 11rem) var(--gutter) 4.5rem;
+  }
+
+  .cat-hero h1 {
+    font-size: clamp(3rem, 7vw, 6.1875rem);
+    color: #f5f5f5;
+    line-height: 0.99;
+    margin: 0 0 0.85rem;
+  }
+
+  .cat-hero__eyebrow {
+    margin: 0 0 1rem;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--color-white);
+  }
+
+  .cat-hero__content > p:last-child {
+    max-width: 47.5rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .cat-body {
+    background: #f4f0e8;
+    padding: 4.5rem var(--gutter) 3.5rem;
+  }
+
+  .cat-body__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    gap: 3.5rem;
+    max-width: var(--content);
+    margin: 0 auto 3.25rem;
+    align-items: start;
+  }
+
+  .cat-body__grid img {
+    width: 100%;
+    max-width: 36.25rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.8125rem;
+  }
+
+  .cat-kicker {
+    margin: 0 0 1rem;
+    color: #c5a880;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+  }
+
+  .cat-body h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    margin: 0 0 1.5rem;
+    color: #1a1a1a;
+  }
+
+  .cat-body__copy {
+    color: #030303;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    margin: 0 0 1.15rem;
+  }
+
+  .cat-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.65rem 1.4rem;
+    max-width: var(--content);
+    margin: 0 auto;
+  }
+
+  .cat-list article {
+    background: var(--color-white);
+    border-radius: 1rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid #e6dec0;
+    min-height: 7.625rem;
+  }
+
+  .cat-list h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+    color: #1c1b19;
+  }
+
+  .cat-list p {
+    color: #6e6a64;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .cat-consult {
+    background: #937a4e;
+    color: var(--color-white);
+    padding: var(--section-pad-y) var(--gutter);
+  }
+
+  .cat-consult__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: var(--content);
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .cat-consult__kicker {
+    margin: 0 0 0.65rem;
+    color: #f7c31e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cat-consult h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    margin: 0 0 0.85rem;
+    color: var(--color-white);
+  }
+
+  .cat-consult p {
+    color: #e6dec0;
+  }
+
+  .cat-consult ul {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cat-consult li {
+    color: var(--color-white);
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .cat-consult li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .cat-consult__form {
+    background: var(--color-white);
+    border: 1px solid #e6dec0;
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    color: var(--color-ink);
+  }
+
+  .cat-consult__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .cat-consult__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+    color: #1c1b19;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .cat-consult__form input {
+    min-height: 2.75rem;
+    border: 1px solid #e6dec0;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--color-white);
+  }
+
+  .cat-consult__form .btn {
+    width: 100%;
+    border-radius: 999px;
+    margin-top: 0.35rem;
+  }
+
+  .cat-consult__legal {
+    margin: 0.85rem 0 0;
+    text-align: center;
+    color: #6e6a64;
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 1024px) {
+    .cat-body__grid,
+    .cat-consult__grid,
+    .cat-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cat-hero {
+      min-height: 22rem;
+    }
+
+    .cat-consult__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

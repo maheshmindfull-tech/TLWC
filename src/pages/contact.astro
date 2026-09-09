@@ -1,0 +1,440 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Contact | ${site.shortName}`}>
+  <section class="contact-hero">
+    <img src="/images/contact/hero.png" alt="" width="1983" height="444" />
+    <div class="contact-hero__content">
+      <p class="contact-hero__eyebrow">Connect with Experts</p>
+      <h1>CONTACT US</h1>
+      <p>
+        Whether you're scheduling a premium balayage transformation or exploring
+        a restorative medical-grade skin treatment, our specialists are here to
+        guide you through your beauty journey.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact-body">
+    <div class="contact-body__grid">
+      <form class="contact__form" method="POST" action="/api/contact">
+        <div class="contact__row">
+          <label>
+            First Name
+            <input type="text" name="firstName" required autocomplete="given-name" placeholder="Jane" />
+          </label>
+          <label>
+            Last Name
+            <input type="text" name="lastName" required autocomplete="family-name" placeholder="Doe" />
+          </label>
+        </div>
+        <label>
+          Email Address
+          <input type="email" name="email" required autocomplete="email" placeholder="jane.doe@example.com" />
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" name="phone" autocomplete="tel" placeholder={site.phoneDisplay} />
+        </label>
+        <label>
+          Special Instructions / Treatment Interest
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Tell us about your hair or skin concerns, treatment history, or any preferred stylist/therapist."
+          ></textarea>
+        </label>
+        <p class="form-status" data-form-status hidden></p>
+        <button class="btn btn--gold" type="submit">BOOK AN APPOINTMENT</button>
+        <p class="contact__note">
+          *We typically respond within one business day with exact booking
+          details.
+        </p>
+      </form>
+
+      <aside class="contact__aside">
+        <div class="contact__group">
+          <p class="contact__label">Quick Contact</p>
+          <div class="contact__cards">
+            <a class="contact__card" href={`tel:${site.phone}`}>
+              <span class="contact__icon">
+                <img src="/images/contact/phone.svg" alt="" width="20" height="20" />
+              </span>
+              <span class="contact__card-copy">
+                <span>Call Us Directly</span>
+                <strong>{site.phoneDisplay}</strong>
+              </span>
+              <span class="contact__action">Call Now</span>
+            </a>
+            <a class="contact__card" href="/book">
+              <span class="contact__icon">
+                <img src="/images/contact/calendar.svg" alt="" width="20" height="20" />
+              </span>
+              <span class="contact__card-copy">
+                <span>Book Online 24/7</span>
+                <strong>Real-time Slots</strong>
+              </span>
+              <span class="contact__action">Open Portal</span>
+            </a>
+            <a class="contact__card" href={site.mapsUrl} target="_blank" rel="noreferrer">
+              <span class="contact__icon">
+                <img src="/images/contact/map-icon.svg" alt="" width="20" height="20" />
+              </span>
+              <span class="contact__card-copy">
+                <span>Visit {site.plaza}</span>
+                <strong>Mississauga, ON</strong>
+              </span>
+              <span class="contact__action">Get Directions</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact__group">
+          <p class="contact__label">Business Hours</p>
+          <div class="contact__hours">
+            {
+              site.hours.map((row) => (
+                <div class="contact__hours-row">
+                  <span>{row.days}</span>
+                  <strong>{row.time}</strong>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="contact-map" aria-label="Location map">
+    <div class="contact-map__copy">
+      <p class="contact-map__eyebrow">Our Sanctuary</p>
+      <h2>Visit Mississauga's Premier MedSpa</h2>
+    </div>
+    <div class="contact-map__wrap">
+      <iframe
+        class="contact-map__frame"
+        title={`Map of ${site.name}`}
+        src={site.mapsEmbedUrl}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector(".contact__form");
+  const status = document.querySelector("[data-form-status]");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error("failed");
+      status.textContent =
+        "Thank you. We typically respond within one business day.";
+      form.reset();
+    } catch {
+      status.textContent =
+        "We could not send your request right now. Please email info@tlwccanada.ca or call us.";
+    }
+  });
+</script>
+
+<style>
+  .contact-hero {
+    position: relative;
+    min-height: 22rem;
+    color: var(--color-white);
+    overflow: hidden;
+    background: #1c1b19;
+  }
+
+  .contact-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contact-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+
+  .contact-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 57rem;
+    padding: clamp(5rem, 10vw, 7rem) var(--gutter) 3.5rem;
+  }
+
+  .contact-hero__eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--color-gold-soft);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .contact-hero__eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--color-gold-soft);
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+
+  .contact-hero h1 {
+    color: var(--color-white);
+    font-size: clamp(2.5rem, 5vw, 4.6rem);
+    line-height: 1.05;
+    margin: 0 0 1rem;
+  }
+
+  .contact-hero p {
+    max-width: 57rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .contact-body {
+    background: #f4f0e8;
+    padding: 4.5rem var(--gutter) 3.5rem;
+  }
+
+  .contact-body__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 57.5rem) minmax(0, 36.25rem);
+    gap: 3.5rem;
+    max-width: var(--content);
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .contact__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: #1c1b19;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1.15rem;
+  }
+
+  .contact__form input,
+  .contact__form textarea {
+    background: var(--color-white);
+    border: 1px solid #e6dec0;
+    min-height: 3.125rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.25rem;
+  }
+
+  .contact__form textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+
+  .contact__form .btn {
+    width: 100%;
+    min-height: 3.5rem;
+    border-radius: 0.25rem;
+    letter-spacing: 0.08em;
+  }
+
+  .contact__note {
+    margin-top: 0.85rem;
+    color: #6e6a64;
+    font-size: 0.8rem;
+  }
+
+  .contact__label {
+    color: var(--color-gold-deep);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .contact__cards {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .contact__card {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 1.25rem;
+    background: var(--color-white);
+    border-radius: 0.75rem;
+    min-height: 6.05rem;
+  }
+
+  .contact__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #f4f0e8;
+    display: grid;
+    place-items: center;
+  }
+
+  .contact__card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contact__card-copy > span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6e6a64;
+  }
+
+  .contact__card strong {
+    color: var(--color-gold-deep);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .contact__action {
+    color: var(--color-gold-deep);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .contact__action::after {
+    content: " ›";
+  }
+
+  .contact__hours {
+    background: var(--color-white);
+    border-radius: 0.75rem;
+    padding: 0.5rem 1.5rem;
+  }
+
+  .contact__hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.95rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee8dc;
+  }
+
+  .contact__hours-row:last-child {
+    border-bottom: 0;
+  }
+
+  .contact__hours-row strong {
+    color: var(--color-gold-deep);
+    font-weight: 600;
+  }
+
+  .contact-map {
+    background: #f4f0e8;
+    padding: 2rem var(--gutter) 4.5rem;
+  }
+
+  .contact-map__copy {
+    text-align: center;
+    max-width: var(--content);
+    margin: 0 auto 2rem;
+  }
+
+  .contact-map__eyebrow {
+    margin: 0 0 0.65rem;
+    color: var(--color-gold-deep);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .contact-map__eyebrow::before,
+  .contact-map__eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--color-gold-deep);
+    vertical-align: middle;
+    margin: 0 0.75rem;
+  }
+
+  .contact-map__copy h2 {
+    font-size: clamp(1.8rem, 3vw, 3.3rem);
+    margin: 0;
+    color: #1a1a1a;
+  }
+
+  .contact-map__wrap {
+    max-width: 98.75rem;
+    margin: 0 auto;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .contact-map__frame {
+    display: block;
+    width: 100%;
+    height: 30rem;
+    border: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .contact-body__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact__row,
+    .contact__card {
+      grid-template-columns: 1fr;
+    }
+
+    .contact__action {
+      justify-self: start;
+    }
+
+    .contact-map__frame {
+      height: 18rem;
+    }
+
+    .contact-hero__eyebrow::before,
+    .contact-map__eyebrow::before,
+    .contact-map__eyebrow::after {
+      display: none;
+    }
+  }
+</style>
