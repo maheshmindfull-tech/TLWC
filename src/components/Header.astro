@@ -29,7 +29,7 @@ const pathname = Astro.url.pathname;
       </nav>
 
       <a href="/" class="nav-bar__logo" aria-label={`${site.shortName} home`}>
-        <img src="/images/logo-gold.svg" alt={site.name} width="93" height="95" />
+        <img src="/images/logo-figma.png" alt={site.name} width="136" height="76" />
       </a>
 
       <div class="nav-bar__actions">
@@ -41,12 +41,6 @@ const pathname = Astro.url.pathname;
             ></path>
           </svg>
           {site.phoneDisplay}
-        </a>
-        <a class="nav-bar__search" href="/contact" aria-label="Search or contact">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-            <path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-          </svg>
         </a>
         <a class="btn btn--dark nav-bar__cta" href="/book">BOOK NOW</a>
       </div>
@@ -161,8 +155,8 @@ const pathname = Astro.url.pathname;
 
   .nav-bar__logo img {
     display: block;
-    width: 5.8375rem;
-    height: 5.9375rem;
+    width: 8.5rem;
+    height: auto;
     object-fit: contain;
   }
 
@@ -183,14 +177,6 @@ const pathname = Astro.url.pathname;
     white-space: nowrap;
   }
 
-  .nav-bar__search {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    color: var(--color-ink);
-  }
-
   .nav-bar__cta {
     min-width: 8.5rem;
     min-height: 3.25rem;
@@ -206,8 +192,8 @@ const pathname = Astro.url.pathname;
 
   @media (max-width: 1439px) {
     .nav-bar__logo img {
-      width: 3.75rem;
-      height: 3.85rem;
+      width: 6.25rem;
+      height: auto;
     }
 
     .nav-bar__cta {
@@ -226,17 +212,6 @@ const pathname = Astro.url.pathname;
   }
 
   @media (max-width: 1100px) {
-    .nav-bar__search {
-      display: none;
-    }
-
-    .nav-bar__cta {
-      min-width: 7rem;
-      min-height: 2.5rem;
-    }
-  }
-
-  @media (max-width: 768px) {
     .nav-bar {
       grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
       grid-template-areas: ". logo toggle";

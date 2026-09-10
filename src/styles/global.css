@@ -82,6 +82,12 @@ select {
   font: inherit;
 }
 
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+select,
+textarea {
+  max-width: 100%;
+}
+
 h1,
 h2,
 h3,

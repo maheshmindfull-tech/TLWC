@@ -509,8 +509,8 @@ const serviceOptions = bookCards.map((card) => {
 
   .book__row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.85rem;
   }
 
   .book__row--three {
@@ -716,9 +716,12 @@ const serviceOptions = bookCards.map((card) => {
 
   @media (max-width: 1100px) {
     .book__services,
-    .book__datetime-grid,
     .book__row--three {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .book__datetime-grid {
+      grid-template-columns: 1fr;
     }
   }
 

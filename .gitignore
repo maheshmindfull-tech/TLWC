@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# local Cloudflare Worker snapshots
+backups/
+
 # generated types / cache
 .astro/
 

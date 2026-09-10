@@ -1286,7 +1286,7 @@ const faqs = [
 
   .home-consult__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2.5rem;
     align-items: start;
     max-width: var(--content);
@@ -1324,11 +1324,13 @@ const faqs = [
     border-radius: 1.15rem;
     padding: clamp(1.35rem, 3vw, 2rem);
     color: var(--color-ink);
+    min-width: 0;
+    width: 100%;
   }
 
   .home-consult__row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.85rem;
   }
 
@@ -1344,6 +1346,9 @@ const faqs = [
 
   .home-consult__form input,
   .home-consult__form select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 2.75rem;
     border: 1px solid var(--color-border);
     border-radius: 0.45rem;
@@ -1511,11 +1516,17 @@ const faqs = [
     .home-stats__inner,
     .home-clinical__grid,
     .home-reviews__grid,
-    .home-consult__grid,
     .home-pillars__grid,
-    .home-ba__track,
     .home-social__grid {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .home-ba__track {
+      grid-template-columns: 1fr;
+    }
+
+    .home-consult__grid {
+      grid-template-columns: 1fr;
     }
 
     .home-journey__grid {
@@ -1540,6 +1551,7 @@ const faqs = [
     .home-stats__inner,
     .home-clinical__grid,
     .home-reviews__grid,
+    .home-consult__grid,
     .home-consult__row,
     .home-pillars__grid,
     .home-ba__track,

@@ -316,13 +316,15 @@ const [heroLead, ...bodyParas] = category.intro;
     background: var(--color-white);
     border: 1px solid #e6dec0;
     border-radius: 1.25rem;
-    padding: 2.5rem;
+    padding: clamp(1.35rem, 4vw, 2.5rem);
     color: var(--color-ink);
+    min-width: 0;
+    width: 100%;
   }
 
   .cat-consult__row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1rem;
   }
 
@@ -337,6 +339,9 @@ const [heroLead, ...bodyParas] = category.intro;
   }
 
   .cat-consult__form input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 2.75rem;
     border: 1px solid #e6dec0;
     border-radius: 0.5rem;
