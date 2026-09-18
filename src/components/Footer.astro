@@ -6,8 +6,8 @@ import { site } from "../data/site";
   <div class="site-footer__inner">
     <div class="site-footer__brand">
       <img
-        src="/images/logo-figma.png"
-        alt=""
+        src="/images/logo-figma-on-dark.png"
+        alt={site.name}
         width="136"
         height="76"
         class="site-footer__logo"
@@ -17,7 +17,7 @@ import { site } from "../data/site";
     </div>
 
     <div class="site-footer__visit">
-      <h2>Visit Us</h2>
+      <p class="site-footer__heading">Visit Us</p>
       <address>
         {site.addressLines.map((line) => <span>{line}</span>)}
       </address>
@@ -30,7 +30,7 @@ import { site } from "../data/site";
     </div>
 
     <div class="site-footer__hours">
-      <h2>Hours</h2>
+      <p class="site-footer__heading">Hours</p>
       <ul>
         {
           site.hours.map((row) => (
@@ -44,7 +44,7 @@ import { site } from "../data/site";
     </div>
 
     <div class="site-footer__follow">
-      <h2>Follow Us</h2>
+      <p class="site-footer__heading">Follow Us</p>
       <div class="site-footer__social">
         <a
           href={site.facebookUrl}
@@ -113,7 +113,7 @@ import { site } from "../data/site";
     margin: 0 auto;
   }
 
-  .site-footer h2 {
+  .site-footer__heading {
     margin: 0 0 1rem;
     font-family: var(--font-body);
     font-size: 0.8rem;
@@ -168,18 +168,23 @@ import { site } from "../data/site";
   .site-footer__hours li {
     display: flex;
     flex-direction: row;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.75rem;
-    max-width: 16rem;
+    gap: 1rem;
+    max-width: 18rem;
+    white-space: nowrap;
   }
 
   .site-footer__hours span {
+    flex: 0 0 auto;
     color: var(--color-gold);
   }
 
   .site-footer__hours strong {
+    flex: 0 0 auto;
     font-weight: 500;
     color: var(--color-white);
+    text-align: right;
   }
 
   .site-footer__social {

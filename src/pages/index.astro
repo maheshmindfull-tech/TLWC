@@ -2,13 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 
-const stats = [
-  { value: "2000+", label: "Treatments Completed" },
-  { value: "50+", label: "Treatments & Services" },
-  { value: "12+", label: "Years of Excellence" },
-  { value: "4.9★", label: "Patient Rating" },
-];
-
 const treatmentTabs = [
   "All Treatments",
   "Injectables",
@@ -25,6 +18,7 @@ const treatments = [
     href: "/services/wrinkle-relaxers",
     tag: "Injectables",
     image: "/images/home/tx-botox.png",
+    alt: "Botox wrinkle-relaxing treatment at TLWC in Mississauga",
   },
   {
     title: "Dermal Fillers",
@@ -32,6 +26,7 @@ const treatments = [
     href: "/services/dermal-fillers",
     tag: "Injectables",
     image: "/images/home/tx-fillers.png",
+    alt: "Dermal filler treatment restoring facial volume at TLWC",
   },
   {
     title: "Lip Enhancement",
@@ -39,6 +34,7 @@ const treatments = [
     href: "/services/dermal-fillers",
     tag: "Injectables",
     image: "/images/home/tx-lips.png",
+    alt: "Lip enhancement treatment at TLWC Tira Lounge Salon & Medspa",
   },
   {
     title: "Skin Rejuvenation",
@@ -46,6 +42,7 @@ const treatments = [
     href: "/services/skin-rejuvenation",
     tag: "Skin",
     image: "/images/home/tx-skin.png",
+    alt: "Skin rejuvenation treatment for smoother, brighter skin at TLWC",
   },
   {
     title: "Laser Treatments",
@@ -53,6 +50,7 @@ const treatments = [
     href: "/services/laser-treatments",
     tag: "Body",
     image: "/images/home/tx-laser.png",
+    alt: "Medical-grade laser treatment at TLWC in Mississauga",
   },
   {
     title: "Body Contouring",
@@ -60,6 +58,7 @@ const treatments = [
     href: "/services/med-spa",
     tag: "Body",
     image: "/images/home/tx-body.png",
+    alt: "Body contouring treatment at TLWC Medspa",
   },
   {
     title: "Hair Restoration",
@@ -67,6 +66,7 @@ const treatments = [
     href: "/services/hair",
     tag: "Hair",
     image: "/images/home/tx-hair.png",
+    alt: "Hair restoration service at TLWC Tira Lounge Salon & Medspa",
   },
   {
     title: "Chemical Peels",
@@ -74,39 +74,7 @@ const treatments = [
     href: "/services/med-spa",
     tag: "Skin",
     image: "/images/home/tx-peels.png",
-  },
-];
-
-const reviews = [
-  {
-    quote:
-      "The results are so natural! Everyone at the clinic is so gentle and explains the entire medical process thoroughly.",
-    name: "Eleanor Vance",
-  },
-  {
-    quote:
-      "As a fellow medical professional, I am highly impressed by their cleanliness, advanced technology, and professional ethic.",
-    name: "Dr. Marcus Thorne",
-  },
-  {
-    quote:
-      "Absolute best lip fillers I have ever had. Masterful contouring and practically zero swelling. Highly recommended.",
-    name: "Sophia Martinez",
-  },
-  {
-    quote:
-      "Their skin rejuvenation package completely resolved my pigmentation. Friendly staff and gorgeous peaceful environment.",
-    name: "Clara Holloway",
-  },
-  {
-    quote:
-      "Incredible attention to detail. They advised against unnecessary treatments and focused only on what truly enhanced my features.",
-    name: "Liam O'Connor",
-  },
-  {
-    quote:
-      "Luxury treatment from the moment you step in. The consultants are true artists who respect your natural features.",
-    name: "Julianne Dubois",
+    alt: "Chemical peel skin treatment at TLWC",
   },
 ];
 
@@ -158,22 +126,28 @@ const beforeAfter = [
     title: "Lip Rejuvenation",
     body: "Structural symmetry and deep volume recovery.",
     tag: "Lips",
-    before: "/images/home/ba-lips-before.png",
-    after: "/images/home/ba-lips-after.png",
+    before: "/images/home/lip-rejuvenation-before.png",
+    after: "/images/home/lip-rejuvenation-after.png",
+    beforeAlt: "Client before lip rejuvenation treatment at TLWC",
+    afterAlt: "Client after lip rejuvenation treatment at TLWC",
   },
   {
     title: "Jawline Contouring",
     body: "Jawline definition using advanced dense fillers.",
     tag: "Face",
-    before: "/images/home/ba-jaw-before.png",
-    after: "/images/home/ba-jaw-after.png",
+    before: "/images/home/jawline-before.png",
+    after: "/images/home/jawline-after.png",
+    beforeAlt: "Client before jawline contouring treatment at TLWC",
+    afterAlt: "Client after jawline contouring treatment at TLWC",
   },
   {
     title: "Skin Tone Recovery",
     body: "Hyper-pigmentation therapy with medical grade laser.",
     tag: "Skin",
-    before: "/images/home/ba-skin-before.png",
-    after: "/images/home/ba-skin-after.png",
+    before: "/images/home/skin-tone-before.png",
+    after: "/images/home/skin-tone-after.png",
+    beforeAlt: "Client before skin tone recovery laser treatment at TLWC",
+    afterAlt: "Client after skin tone recovery laser treatment at TLWC",
   },
 ];
 
@@ -204,7 +178,7 @@ const socialCards = [
   },
   {
     name: "Google",
-    handle: "TLWC reviews",
+    handle: "Aquitaine Plaza",
     href: site.mapsUrl,
     qr: "/images/home/qr-google.png",
   },
@@ -234,12 +208,12 @@ const faqs = [
 ];
 ---
 
-<BaseLayout title={`${site.shortName} | Family Salon & MedSpa`}>
+<BaseLayout title={site.name}>
   <section class="home-hero">
     <img
       class="home-hero__bg"
       src="/images/home/hero-portrait-f949ed.png"
-      alt=""
+      alt="Woman with glowing skin after a beauty treatment at TLWC Tira Lounge Salon & Medspa"
       width="1887"
       height="929"
     />
@@ -259,19 +233,6 @@ const faqs = [
       <a class="btn btn--gold home-hero__cta" href="/book"
         >BOOK YOUR HAIR TRANSFORMATION</a
       >
-    </div>
-  </section>
-
-  <section class="home-stats" aria-label="Clinic statistics">
-    <div class="home-stats__inner">
-      {
-        stats.map((stat) => (
-          <div class="home-stats__item">
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
-        ))
-      }
     </div>
   </section>
 
@@ -304,7 +265,7 @@ const faqs = [
         treatments.map((item) => (
           <article class="home-card" data-tag={item.tag}>
             <a href={item.href} class="home-card__media">
-              <img src={item.image} alt="" width="343" height="257" loading="lazy" />
+              <img src={item.image} alt={item.alt} width="343" height="257" loading="lazy" />
             </a>
             <div class="home-card__body">
               <h3>{item.title}</h3>
@@ -318,7 +279,7 @@ const faqs = [
   </section>
 
   <section class="home-mid-cta">
-    <img src="/images/home/cta-skin.png" alt="" width="1536" height="672" />
+    <img src="/images/home/cta-skin.png" alt="Close-up of healthy, glowing skin after a TLWC treatment" width="1536" height="672" />
     <div class="home-mid-cta__content">
       <h2>Not sure which treatment is right for you?</h2>
       <p>
@@ -329,50 +290,16 @@ const faqs = [
     </div>
   </section>
 
-  <section class="home-reviews section">
-    <div class="home-reviews__head">
-      <p class="section-kicker">Real Patient Stories</p>
-      <h2>1000+ Google Reviews</h2>
-      <p class="home-reviews__rating">★★★★★ 4.9/5 Overall Rating</p>
-    </div>
-    <div class="home-reviews__grid">
-      {
-        reviews.map((review) => (
-          <blockquote class="home-review">
-            <div class="home-review__top">
-              <p class="home-review__stars" aria-hidden="true">
-                ★★★★★
-              </p>
-              <span class="home-review__g" aria-hidden="true">G</span>
-            </div>
-            <p>“{review.quote}”</p>
-            <footer>
-              <strong>{review.name}</strong>
-              <span>Verified Patient</span>
-            </footer>
-          </blockquote>
-        ))
-      }
-    </div>
-    <a class="btn home-reviews__all" href={site.mapsUrl} target="_blank" rel="noreferrer"
-      >VIEW ALL REVIEWS</a
-    >
-  </section>
-
   <section class="home-journey section">
     <div class="home-journey__grid">
       <figure class="home-journey__photo">
         <img
           src="/images/home/journey-photo.png"
-          alt="TLWC clients and team"
-          width="540"
-          height="660"
+          alt="Six women with natural, radiant skin photographed in warm light at TLWC"
+          width="896"
+          height="1152"
           loading="lazy"
         />
-        <figcaption>
-          <strong>LUMINAE</strong>
-          <span>NATURAL RADIANCE</span>
-        </figcaption>
       </figure>
       <div>
         <p class="section-kicker">Step-by-Step Excellence</p>
@@ -396,7 +323,7 @@ const faqs = [
   </section>
 
   <section class="home-edu">
-    <img src="/images/home/filler-skin.png" alt="" width="1536" height="672" loading="lazy" />
+    <img src="/images/home/filler-skin.png" alt="Close-up of facial skin illustrating dermal filler treatment areas" width="1536" height="672" loading="lazy" />
     <div class="home-edu__content">
       <p class="section-kicker">Educational Insight</p>
       <h2>Dermal Filler Comparison Guide</h2>
@@ -411,6 +338,7 @@ const faqs = [
   </section>
 
   <section class="home-pillars">
+    <h2 class="sr-only">Why choose TLWC</h2>
     <div class="home-pillars__grid">
       {
         pillars.map((item) => (
@@ -465,8 +393,8 @@ const faqs = [
         beforeAfter.map((item) => (
           <article class="home-ba__card" data-ba-tag={item.tag}>
             <div class="home-ba__media">
-              <img src={item.before} alt="" width="448" height="576" loading="lazy" />
-              <img src={item.after} alt="" width="448" height="576" loading="lazy" />
+              <img src={item.before} alt={item.beforeAlt} width="448" height="576" loading="lazy" />
+              <img src={item.after} alt={item.afterAlt} width="448" height="576" loading="lazy" />
               <span>BEFORE</span>
               <span>AFTER</span>
             </div>
@@ -547,7 +475,7 @@ const faqs = [
       {
         faqs.map((item) => (
           <details class="home-faq__item" open>
-            <summary>{item.q}</summary>
+            <summary><h3>{item.q}</h3></summary>
             <p>{item.a}</p>
           </details>
         ))
@@ -595,7 +523,7 @@ const faqs = [
               }
             </span>
             <strong>{card.name}</strong>
-            <img src={card.qr} alt="" width="102" height="102" loading="lazy" />
+            <img src={card.qr} alt={`QR code to open TLWC ${card.name}`} width="102" height="102" loading="lazy" />
             <span>{card.handle}</span>
           </a>
         ))
@@ -750,43 +678,6 @@ const faqs = [
     font-size: 0.95rem;
   }
 
-  .home-stats {
-    background: var(--color-gold-deep);
-    color: var(--color-white);
-    min-height: 13.625rem;
-    display: flex;
-    align-items: center;
-    padding: 3.25rem var(--gutter);
-  }
-
-  .home-stats__inner {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
-    max-width: var(--content);
-    margin: 0 auto;
-  }
-
-  .home-stats__item {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-
-  .home-stats__item strong {
-    font-family: var(--font-body);
-    font-size: clamp(2.4rem, 4vw, 4.875rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  .home-stats__item span {
-    font-size: 0.85rem;
-    max-width: 8rem;
-    line-height: 1.3;
-  }
-
   .home-clinical {
     background: var(--color-white);
     text-align: center;
@@ -800,7 +691,6 @@ const faqs = [
     color: #1c1b19;
   }
 
-  .home-reviews h2,
   .home-ba h2,
   .home-faq h2,
   .home-social h2,
@@ -966,104 +856,11 @@ const faqs = [
     min-width: 16rem;
   }
 
-  .home-reviews__all,
   .home-journey__cta {
     border-radius: 999px;
     min-width: 11.8125rem;
     min-height: 2.8125rem;
     padding-inline: 1.75rem;
-  }
-
-  .home-reviews__all {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-white);
-  }
-
-  .home-reviews {
-    background: var(--color-white);
-    text-align: center;
-  }
-
-  .home-reviews__head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .home-reviews__rating {
-    margin: 0.75rem 0 2rem;
-    color: var(--color-muted);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  .home-reviews__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.15rem;
-    text-align: left;
-    max-width: var(--content);
-    margin: 0 auto 2rem;
-  }
-
-  .home-review {
-    margin: 0;
-    padding: 1.75rem;
-    background: var(--color-cream);
-    border: 0;
-    border-radius: 0.5rem;
-    min-height: 14.25rem;
-  }
-
-  .home-review__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-  }
-
-  .home-review__stars {
-    color: var(--color-gold);
-    letter-spacing: 0.1em;
-    margin-bottom: 0 !important;
-  }
-
-  .home-review__g {
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 50%;
-    background: #f1f3f4;
-    color: #4285f4;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
-  .home-review p {
-    color: var(--color-ink);
-    margin-bottom: 1rem;
-    line-height: 1.55;
-    font-family: var(--font-display);
-    font-size: 0.98rem;
-  }
-
-  .home-review footer {
-    display: flex;
-    gap: 0.65rem;
-    align-items: baseline;
-  }
-
-  .home-review strong {
-    font-size: 0.95rem;
-    font-family: var(--font-body);
-  }
-
-  .home-review span {
-    color: var(--color-gold-deep);
-    font-size: 0.8rem;
   }
 
   .home-journey__grid {
@@ -1085,31 +882,6 @@ const faqs = [
     border-radius: 1.25rem;
     object-fit: cover;
     aspect-ratio: 540 / 640;
-  }
-
-  .home-journey__photo figcaption {
-    position: absolute;
-    top: 1.35rem;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: var(--color-white);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
-  }
-
-  .home-journey__photo strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.65rem;
-    font-weight: 500;
-    letter-spacing: 0.28em;
-  }
-
-  .home-journey__photo span {
-    display: block;
-    margin-top: 0.2rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
   }
 
   .home-journey__steps {
@@ -1399,6 +1171,12 @@ const faqs = [
     position: relative;
   }
 
+  .home-faq__item summary h3 {
+    display: inline;
+    margin: 0;
+    font: inherit;
+  }
+
   .home-faq__item summary::after {
     content: "+";
     position: absolute;
@@ -1513,9 +1291,7 @@ const faqs = [
       padding-top: calc(var(--header-offset) + 1.5rem);
     }
 
-    .home-stats__inner,
     .home-clinical__grid,
-    .home-reviews__grid,
     .home-pillars__grid,
     .home-social__grid {
       grid-template-columns: 1fr 1fr;
@@ -1548,9 +1324,7 @@ const faqs = [
   }
 
   @media (max-width: 640px) {
-    .home-stats__inner,
     .home-clinical__grid,
-    .home-reviews__grid,
     .home-consult__grid,
     .home-consult__row,
     .home-pillars__grid,

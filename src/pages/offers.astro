@@ -36,7 +36,7 @@ const proofImages = [
 ---
 
 <BaseLayout
-  title={`Laser Offer | ${site.shortName}`}
+  title={`Laser Offer | ${site.name}`}
   description="Full-body laser hair removal in Mississauga — $150/session or 8 sessions for $999. Free consultation at TLWC Winston Churchill."
 >
   <div class="offers-page">
@@ -44,12 +44,11 @@ const proofImages = [
     <img
       class="lp-hero__bg"
       src={heroImage}
-      alt=""
+      alt="Client with smooth skin after full-body laser hair removal at TLWC"
       width="1920"
       height="1080"
       loading="eager"
       decoding="async"
-      aria-hidden="true"
     />
     <div class="lp-hero__inner">
       <div class="lp-hero__copy">
@@ -96,7 +95,8 @@ const proofImages = [
     </div>
   </section>
 
-  <section class="lp-trust" aria-label="Why TLWC">
+  <section class="lp-trust" aria-labelledby="lp-trust-heading">
+    <h2 id="lp-trust-heading" class="sr-only">Why choose TLWC for laser hair removal</h2>
     <div class="lp-shell lp-trust__grid">
       {
         trustItems.map((item) => (
@@ -110,7 +110,7 @@ const proofImages = [
               loading="lazy"
             />
             <div>
-              <h2>{item.title}</h2>
+              <h3>{item.title}</h3>
               <p>{item.description}</p>
             </div>
           </div>
@@ -264,7 +264,7 @@ const proofImages = [
         {
           faqs.map((faq) => (
             <details class="lp-faq__item">
-              <summary>{faq.question}</summary>
+              <summary><h3>{faq.question}</h3></summary>
               <p>{faq.answer}</p>
             </details>
           ))
@@ -1077,7 +1077,7 @@ const proofImages = [
     display: block;
   }
 
-  .lp-trust__item h2 {
+  .lp-trust__item h3 {
     margin: 0 0 0.35rem;
     font-family: var(--font-body);
     font-size: 0.78rem;
@@ -1386,6 +1386,12 @@ const proofImages = [
     cursor: pointer;
     list-style: none;
     color: var(--lp-ink);
+  }
+
+  .lp-faq__item summary h3 {
+    margin: 0;
+    font: inherit;
+    flex: 1;
   }
 
   .lp-faq__item summary::-webkit-details-marker {

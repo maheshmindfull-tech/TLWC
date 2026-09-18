@@ -3,9 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title={`Contact | ${site.shortName}`}>
+<BaseLayout title={`Contact | ${site.name}`}>
   <section class="contact-hero">
-    <img src="/images/contact/hero.png" alt="" width="1983" height="444" />
+    <img src="/images/contact/hero.png" alt="Reception area at TLWC Tira Lounge Salon & Medspa in Mississauga" width="1983" height="444" />
     <div class="contact-hero__content">
       <p class="contact-hero__eyebrow">Connect with Experts</p>
       <h1>CONTACT US</h1>
@@ -18,6 +18,7 @@ import { site } from "../data/site";
   </section>
 
   <section class="contact-body">
+    <h2 class="sr-only">Send a message</h2>
     <div class="contact-body__grid">
       <form class="contact__form" method="POST" action="/api/contact">
         <div class="contact__row">
@@ -56,7 +57,7 @@ import { site } from "../data/site";
 
       <aside class="contact__aside">
         <div class="contact__group">
-          <p class="contact__label">Quick Contact</p>
+          <h3 class="contact__label">Quick Contact</h3>
           <div class="contact__cards">
             <a class="contact__card" href={`tel:${site.phone}`}>
               <span class="contact__icon">
@@ -92,7 +93,7 @@ import { site } from "../data/site";
         </div>
 
         <div class="contact__group">
-          <p class="contact__label">Business Hours</p>
+          <h3 class="contact__label">Business Hours</h3>
           <div class="contact__hours">
             {
               site.hours.map((row) => (
@@ -281,10 +282,11 @@ import { site } from "../data/site";
   }
 
   .contact__label {
-    color: var(--color-gold-deep);
+    margin: 0 0 1rem;
+    font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 600;
-    margin-bottom: 1rem;
+    color: var(--color-gold-deep);
   }
 
   .contact__cards {

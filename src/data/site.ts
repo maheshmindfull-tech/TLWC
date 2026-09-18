@@ -1,8 +1,9 @@
 /** Facts (phone, email, hours) from current salon contact info. Layout/copy from Figma. */
 export const site = {
-  name: "TLWC Family Salon & MedSpa",
+  name: "TLWC | Tira Lounge Salon & Medspa",
   shortName: "TLWC",
-  tagline: "A Family Salon & MedSpa",
+  legalName: "Tira Lounge Salon & Medspa",
+  tagline: "Tira Lounge Salon & Medspa",
   blurb:
     "Where luxury meets expertise. We create beautiful transformations with care, precision and passion.",
   slogan: "Beauty That Inspires Confidence.",
@@ -19,7 +20,8 @@ export const site = {
   ],
   address: "Unit A01004A, 6750 Winston Churchill Blvd, Aquitaine Plaza, Mississauga, ON L5N 4C4",
   web: "tlwccanada.ca",
-  url: "https://www.tlwccanada.ca",
+  url: "https://tlwccanada.ca",
+  ogImage: "/images/og-default.jpg",
   facebookUrl: "https://www.facebook.com/profile.php?id=61592059585755",
   instagramUrl: "https://www.instagram.com/tlwc.canada/",
   mapsUrl:
@@ -27,10 +29,10 @@ export const site = {
   mapsEmbedUrl:
     "https://www.google.com/maps?q=6750+Winston+Churchill+Blvd,+Mississauga,+ON+L5N+4C4&hl=en&z=15&output=embed",
   hours: [
-    { days: "Monday - Tuesday", time: "Closed" },
-    { days: "Wednesday - Friday", time: "10:00 AM - 8:00 PM" },
-    { days: "Saturday", time: "10:00 AM - 8:00 PM" },
-    { days: "Sunday", time: "10:00 AM - 8:00 PM" },
+    { days: "Mon", time: "Closed" },
+    { days: "Tue – Fri", time: "10:00 AM – 7:00 PM" },
+    { days: "Sat", time: "9:30 AM – 6:00 PM" },
+    { days: "Sun", time: "Closed" },
   ],
   tiktokUrl: "https://www.tiktok.com/",
   youtubeUrl: "https://www.youtube.com/",
@@ -55,3 +57,14 @@ export const membershipTiers = [
   "Platinum Membership",
   "Black Membership",
 ] as const;
+
+/** Apex canonical URL. Never use www. */
+export function pageUrl(pathname: string): string {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return path === "/" ? site.url : `${site.url}${path}`;
+}
+
+export function assetUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+}

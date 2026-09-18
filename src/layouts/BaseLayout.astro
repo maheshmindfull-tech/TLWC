@@ -2,19 +2,27 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { site } from "../data/site";
+import { localBusinessJsonLd } from "../data/schema";
+import { assetUrl, pageUrl, site } from "../data/site";
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 const isHome = Astro.url.pathname === "/";
 const isOffers = Astro.url.pathname === "/offers";
 const {
   title = site.name,
-  description = "TLWC Family Salon & MedSpa in Winston Churchill, Mississauga — luxury hair, beauty, and med spa services.",
+  description = `${site.name} in Winston Churchill, Mississauga — luxury hair, beauty, and med spa services.`,
+  ogImage = site.ogImage,
+  ogImageAlt = `${site.name} in Winston Churchill, Mississauga`,
 } = Astro.props;
+
+const canonical = pageUrl(Astro.url.pathname);
+const ogImageUrl = assetUrl(ogImage);
 ---
 
 <!doctype html>
@@ -24,6 +32,30 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {
+      localBusinessJsonLd ? (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(localBusinessJsonLd)}
+        />
+      ) : null
+    }
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

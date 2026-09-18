@@ -25,9 +25,9 @@ const eyebrow =
 const [heroLead, ...bodyParas] = category.intro;
 ---
 
-<BaseLayout title={`${category.heading} | ${site.shortName}`}>
+<BaseLayout title={`${category.heading} | ${site.name}`}>
   <section class="cat-hero">
-    <img src={heroImage} alt="" width="1672" height="941" />
+    <img src={heroImage} alt={`${category.label} services at ${site.name} in Mississauga`} width="1672" height="941" />
     <div class="cat-hero__content">
       <h1>{category.label}</h1>
       <p class="cat-hero__eyebrow">{eyebrow}</p>
@@ -37,7 +37,7 @@ const [heroLead, ...bodyParas] = category.intro;
 
   <section class="cat-body">
     <div class="cat-body__grid">
-      <img src={detailImage} alt="" width="580" height="580" />
+      <img src={detailImage} alt={`${category.heading} at ${site.name}`} width="580" height="580" />
       <div>
         <p class="cat-kicker">{category.number} / {category.label}</p>
         <h2>{category.heading}</h2>
