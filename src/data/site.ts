@@ -30,8 +30,8 @@ export const site = {
     "https://www.google.com/maps?q=6750+Winston+Churchill+Blvd,+Mississauga,+ON+L5N+4C4&hl=en&z=15&output=embed",
   /** Salon pin at Aquitaine Plaza (6750 Winston Churchill) — not neighbouring restaurants. */
   geo: {
-    latitude: 43.5827627,
-    longitude: -79.7650035,
+    latitude: 43.58296154800745,
+    longitude: -79.76509609667825,
   },
   hours: [
     { days: "Mon", time: "Closed" },
