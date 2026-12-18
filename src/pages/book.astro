@@ -105,22 +105,22 @@ const serviceOptions = bookCards.map((card) => {
                 <div class="book__slots" data-book-times>
                   {
                     [
-                      "09:00 AM",
+                      "09:30 AM",
                       "10:00 AM",
                       "11:30 AM",
                       "01:00 PM",
                       "02:30 PM",
                       "04:00 PM",
                       "05:30 PM",
-                      "07:00 PM",
-                    ].map((slot, i) => (
-                      <label class:list={["book__slot", { "is-selected": i === 0 }]}>
+                    ].map((slot) => (
+                      <label class:list={["book__slot", { "is-selected": slot === "10:00 AM" }]} hidden={slot === "09:30 AM"}>
                         <input
                           type="radio"
                           name="preferredTime"
                           value={slot}
                           required
-                          checked={i === 0}
+                          checked={slot === "10:00 AM"}
+                          disabled={slot === "09:30 AM"}
                           data-book-time
                         />
                         {slot}
@@ -166,7 +166,7 @@ const serviceOptions = bookCards.map((card) => {
             </label>
             <label class="book__field">
               <span class="book__label">Preferred Time</span>
-              <input type="text" readonly data-overview-time tabindex="-1" value="09:00 AM" />
+              <input type="text" readonly data-overview-time tabindex="-1" value="10:00 AM" />
             </label>
           </div>
           <label class="book__field">
@@ -227,6 +227,16 @@ const serviceOptions = bookCards.map((card) => {
   };
 
   const syncOverview = () => {
+    const saturday = selected && new Date(selected + "T00:00:00").getDay() === 6;
+    const early = timeRadios.find((radio) => radio.value === "09:30 AM");
+    early.disabled = !saturday;
+    early.closest(".book__slot").hidden = !saturday;
+    if (early.disabled && early.checked) {
+      timeRadios.find((radio) => radio.value === "10:00 AM").checked = true;
+    }
+    timeRadios.forEach((radio) => {
+      radio.closest(".book__slot").classList.toggle("is-selected", radio.checked);
+    });
     const checked = serviceRadios.find((r) => r.checked);
     const time = timeRadios.find((r) => r.checked);
     if (overviewService) {
@@ -265,7 +275,7 @@ const serviceOptions = bookCards.map((card) => {
       btn.dataset.date = key;
 
       const date = new Date(year, month, day);
-      if (date < today) {
+      if (date < today || date.getDay() === 0) {
         btn.disabled = true;
         btn.classList.add("is-past");
       }
@@ -295,15 +305,7 @@ const serviceOptions = bookCards.map((card) => {
   });
 
   timeRadios.forEach((radio) => {
-    radio.addEventListener("change", () => {
-      document.querySelectorAll(".book__slot").forEach((slot) => {
-        slot.classList.toggle(
-          "is-selected",
-          slot.querySelector("input")?.checked === true,
-        );
-      });
-      syncOverview();
-    });
+    radio.addEventListener("change", syncOverview);
   });
 
   prevBtn?.addEventListener("click", () => {
@@ -342,9 +344,6 @@ const serviceOptions = bookCards.map((card) => {
       if (dateInput) dateInput.value = "";
       document.querySelectorAll(".book__service").forEach((card, i) => {
         card.classList.toggle("is-selected", i === 0);
-      });
-      document.querySelectorAll(".book__slot").forEach((slot, i) => {
-        slot.classList.toggle("is-selected", i === 0);
       });
       renderCalendar();
       syncOverview();
@@ -475,6 +474,10 @@ const serviceOptions = bookCards.map((card) => {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.75rem;
+  }
+
+  .book__slot[hidden] {
+    display: none;
   }
 
   .book__slot {

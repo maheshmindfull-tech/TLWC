@@ -34,8 +34,7 @@ export const site = {
     longitude: -79.76509609667825,
   },
   hours: [
-    { days: "Mon", time: "Closed" },
-    { days: "Tue – Fri", time: "10:00 AM – 7:00 PM" },
+    { days: "Mon – Fri", time: "10:00 AM – 7:00 PM" },
     { days: "Sat", time: "9:30 AM – 6:00 PM" },
     { days: "Sun", time: "Closed" },
   ],
